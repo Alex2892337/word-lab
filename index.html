@@ -1,0 +1,2826 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="showroom">
+  <title>WORD LAB — Тренажёр словообразования ЕГЭ (25–29)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Showroom tokens) */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+
+      /* Ink */
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #6e6e73;
+
+      /* Rules */
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
+
+      /* Accents */
+      --primary: #006bd6;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --secondary-container: #fff1e8;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
+      --error-container: #fdebec;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #248a3d;
+      --positive-container: #eaf7ee;
+      --warning: #bf4800;
+      --focus: #006bd6;
+
+      /* Data series */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #248a3d;
+      --data-4: #8944ab;
+      --data-context: #aeaeb2;
+
+      /* Fonts */
+      --font-headline: 'Inter Tight', 'Inter', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --headline-tracking: -0.03em;
+      --figure-tracking: -0.03em;
+      --tile-shadow-hover: 0 8px 28px rgb(0 0 0 / 0.08);
+      --focus-ring: 0 0 0 3px var(--primary-container);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+    }
+
+    /* Top Header & Nav */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--rounded-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .topbar-status {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .pill-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-container-low);
+      padding: 6px 12px;
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      min-height: 36px;
+    }
+    .pill-stat.accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .pill-stat.streak {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      position: relative;
+      z-index: 2;
+    }
+    .icon-btn:hover { background: var(--surface-container); }
+    .icon-btn:active { transform: scale(0.98); }
+
+    /* Navigation Tabs */
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+      position: relative;
+      z-index: 5;
+    }
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .nav-tab:hover { background: var(--surface-container); }
+    .nav-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--rounded);
+      background: var(--secondary);
+      color: var(--on-primary);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .nav-tab.active .nav-badge {
+      background: var(--background);
+      color: var(--primary);
+    }
+
+    /* Views */
+    .view-section { display: none; }
+    .view-section.active {
+      display: block;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Showroom Tiles */
+    .eyebrow {
+      display: inline-block;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.08;
+      margin: 0 0 var(--space-sm);
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0 0 var(--space-xs);
+    }
+    h3.tile-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-xs);
+    }
+    .lede {
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: 0;
+    }
+
+    .tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .tile-clickable {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .tile-clickable:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--tile-shadow-hover);
+    }
+    .tile-inner {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--on-primary-container); }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-container-high); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: 0 var(--space-sm);
+    }
+    .btn-ghost:hover:not(:disabled) { text-decoration: underline; }
+    .btn-danger {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Grid layouts */
+    .page-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .page-grid * { min-width: 0; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Hero & KPI */
+    .hero-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .kpi-card {
+      text-align: center;
+      padding: var(--space-lg) var(--space-md);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      line-height: 1.1;
+      margin: 6px 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Level bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--rounded);
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-fill.positive { background: var(--positive); }
+
+    /* Chips & Tags */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro);
+    }
+    .chip:hover { background: var(--surface-container-high); }
+    .chip.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--rounded);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .tag.neutral {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .tag.warn {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .tag.good {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .tag.mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .input, .select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+      transition: border-color var(--dur-micro), box-shadow var(--dur-micro);
+    }
+    .select { padding-right: 36px; }
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+      outline: none;
+    }
+    .input.mono-input {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Practice Stage */
+    .practice-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sentence-box {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--on-surface);
+      overflow-wrap: break-word;
+    }
+    .gap-slot {
+      display: inline-block;
+      min-width: 110px;
+      padding: 2px 10px;
+      margin: 0 4px;
+      border-radius: var(--rounded-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      text-align: center;
+      border-bottom: 2px solid var(--primary);
+    }
+    .gap-slot.correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-bottom-color: var(--positive);
+    }
+    .gap-slot.wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-bottom-color: var(--error);
+    }
+    .base-word-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--rounded);
+      background: var(--tertiary);
+      color: var(--background);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+    }
+    .answer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+    .answer-row .field-group { flex: 1 1 220px; }
+
+    .feedback-panel {
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-panel.correct { background: var(--positive-container); }
+    .feedback-panel.wrong { background: var(--error-container); }
+    .feedback-panel.hint { background: var(--primary-container); }
+
+    .morph-formula {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Exam Passage Block */
+    .exam-passage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .exam-item {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Lab Morphemes */
+    .lab-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .word-preview {
+      font-family: var(--font-mono);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+      font-weight: 700;
+      text-align: center;
+      padding: var(--space-lg) var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      word-break: break-word;
+    }
+    .part-prefix { color: var(--secondary); }
+    .part-root { color: var(--on-surface); }
+    .part-suffix { color: var(--primary); }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    table.clean-table th {
+      text-align: left;
+      padding: 10px 8px;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: var(--label-size);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    table.clean-table td {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      background: var(--tertiary);
+      color: var(--background);
+      padding: 12px 18px;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      box-shadow: var(--tile-shadow-hover);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+      max-width: calc(100vw - 40px);
+    }
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--space-xl) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .source-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 720px) {
+      .lab-stage { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm) var(--space-sm) var(--space-xl); }
+      .tile { padding: var(--space-md); border-radius: var(--rounded-md); }
+      .main-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .nav-tab {
+        width: 100%;
+        padding: 0 8px;
+        font-size: 0.8125rem;
+      }
+      .topbar { gap: var(--space-sm); }
+      .answer-row { flex-direction: column; align-items: stretch; }
+      .answer-row .btn { width: 100%; }
+      .hero-actions .btn { width: 100%; }
+      .sentence-box { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">WL</div>
+        <div>
+          <p class="brand-title">WORD LAB</p>
+          <p class="brand-sub">Тренажёр словообразования ЕГЭ · Задания 25–29</p>
+        </div>
+      </div>
+      <div class="topbar-status">
+        <span class="pill-stat accent" id="hdr-level">Ур. 1 · Rookie</span>
+        <span class="pill-stat" id="hdr-xp">0 XP</span>
+        <span class="pill-stat streak" id="hdr-streak">Серия: 0</span>
+        <button type="button" class="icon-btn" id="btn-sound" onclick="toggleSound()" aria-pressed="true" title="Звуковые эффекты">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          <span id="sound-label">Звук вкл</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="main-nav" aria-label="Разделы WORD LAB">
+      <button type="button" class="nav-tab active" data-view="home" onclick="switchView('home')">Главная</button>
+      <button type="button" class="nav-tab" data-view="practice" onclick="switchView('practice')">Тренажёр</button>
+      <button type="button" class="nav-tab" data-view="atlas" onclick="switchView('atlas')">Атлас аффиксов</button>
+      <button type="button" class="nav-tab" data-view="lab" onclick="switchView('lab')">Лаборатория морфем</button>
+      <button type="button" class="nav-tab" data-view="mistakes" onclick="switchView('mistakes')">Ошибки <span class="nav-badge" id="nav-mistakes-count">0</span></button>
+      <button type="button" class="nav-tab" data-view="progress" onclick="switchView('progress')">Прогресс</button>
+    </nav>
+
+    <main>
+      <!-- 1. HOME / DASHBOARD -->
+      <section id="view-home" class="view-section active">
+        <div class="tile hero-tile">
+          <div>
+            <span class="eyebrow">EGE Word Formation Training</span>
+            <h1 class="hero-title">Лаборатория словообразования для заданий 25–29</h1>
+            <p class="lede">Тренируйте приставки, суффиксы, сдвиги ударения и орфографические ловушки экзаменационного формата — с мгновенным разбором, аналитикой слабых мест и полным Атласом аффиксов.</p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="startMode('quick')">START TRAINING · 10 заданий</button>
+            <button type="button" class="btn btn-secondary" onclick="startMode('exam')">Экзамен 25–29 (текст)</button>
+            <button type="button" class="btn btn-ghost" onclick="switchView('atlas')">Открыть Атлас аффиксов ›</button>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; font-size:0.8125rem;">
+              <strong id="dash-level-name">Rookie</strong>
+              <span style="color:var(--on-surface-variant);" id="dash-xp-next">0 / 100 XP до Explorer</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="dash-xp-bar" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="margin-bottom: var(--space-md);">
+          <div class="tile kpi-card">
+            <div class="kpi-label">Выполнено заданий</div>
+            <div class="kpi-value" id="kpi-total">0</div>
+            <div class="kpi-caption">за всё время</div>
+          </div>
+          <div class="tile kpi-card">
+            <div class="kpi-label">Точность ответов</div>
+            <div class="kpi-value" id="kpi-accuracy">0%</div>
+            <div class="kpi-caption">рекорд: <span id="kpi-best-acc">0%</span></div>
+          </div>
+          <div class="tile kpi-card">
+            <div class="kpi-label">Текущая серия</div>
+            <div class="kpi-value" id="kpi-streak">0</div>
+            <div class="kpi-caption">рекорд: <span id="kpi-best-streak">0</span> подряд</div>
+          </div>
+          <div class="tile kpi-card">
+            <div class="kpi-label">Заработано XP</div>
+            <div class="kpi-value" id="kpi-xp">0</div>
+            <div class="kpi-caption">блиц-рекорд: <span id="kpi-best-blitz">0</span></div>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-bottom: var(--space-md);">
+          <div class="tile">
+            <span class="eyebrow">Daily Challenge · Задание дня</span>
+            <h2 class="section-title" id="daily-title">Ежедневный сет из 5 слов</h2>
+            <p class="lede" id="daily-desc" style="margin-bottom: var(--space-md);">Одинаковый набор заданий для текущей даты: проверьте точность и получите +40 бонусных XP.</p>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+              <span class="tag" id="daily-status">Доступно сегодня</span>
+              <button type="button" class="btn btn-primary" id="btn-daily" onclick="startMode('daily')">Начать Daily Challenge</button>
+            </div>
+          </div>
+
+          <div class="tile">
+            <span class="eyebrow">Режимы тренировки</span>
+            <h2 class="section-title">Выберите формат сессии</h2>
+            <div class="chip-row" style="margin-top: var(--space-sm);">
+              <button type="button" class="chip" onclick="startMode('quick')">Быстрая (10 слов)</button>
+              <button type="button" class="chip" onclick="startMode('exam')">Экзамен (связный текст 25–29)</button>
+              <button type="button" class="chip" onclick="startMode('blitz')">Блиц 60 секунд</button>
+              <button type="button" class="chip" onclick="startMode('traps')">Ловушки орфографии</button>
+              <button type="button" class="chip" onclick="startMode('mistakes')">Мои ошибки</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tile">
+          <span class="eyebrow">Тематические разделы ЕГЭ</span>
+          <h2 class="section-title">Тренировка по темам кодификатора</h2>
+          <p class="lede" style="margin-bottom: var(--space-md);">Выберите тематику, чтобы отработать лексику уровня B1–B2 в реальном контексте.</p>
+          <div class="chip-row" id="home-theme-chips"></div>
+        </div>
+      </section>
+
+      <!-- 2. PRACTICE -->
+      <section id="view-practice" class="view-section">
+        <div class="tile" style="margin-bottom: var(--space-md);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="eyebrow">Настройка сессии</span>
+              <h2 class="section-title" style="margin-bottom:0;">Режим и фильтры тренажёра</h2>
+            </div>
+            <div class="chip-row">
+              <button type="button" class="chip" data-mode="quick" onclick="startMode('quick')">Быстрая (10)</button>
+              <button type="button" class="chip" data-mode="exam" onclick="startMode('exam')">Экзамен 25–29</button>
+              <button type="button" class="chip" data-mode="blitz" onclick="startMode('blitz')">Блиц 60с</button>
+              <button type="button" class="chip" data-mode="traps" onclick="startMode('traps')">Ловушки</button>
+              <button type="button" class="chip" data-mode="mistakes" onclick="startMode('mistakes')">Мои ошибки</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="field-group">
+              <label class="field-label" for="flt-cat">Категория</label>
+              <select id="flt-cat" class="select" onchange="applyFiltersAndRestart()"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="flt-theme">Тема</label>
+              <select id="flt-theme" class="select" onchange="applyFiltersAndRestart()"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="flt-affix">Аффикс из Атласа</label>
+              <select id="flt-affix" class="select" onchange="applyFiltersAndRestart()"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="flt-level">Уровень</label>
+              <select id="flt-level" class="select" onchange="applyFiltersAndRestart()">
+                <option value="all">Все уровни</option>
+                <option value="B1">Base (B1)</option>
+                <option value="B2">Upper (B2)</option>
+                <option value="Trap">EGE Trap</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="tile" id="practice-container">
+          <div id="practice-stage"></div>
+        </div>
+      </section>
+
+      <!-- 3. AFFIX ATLAS -->
+      <section id="view-atlas" class="view-section">
+        <div class="tile" style="margin-bottom: var(--space-md);">
+          <span class="eyebrow">Систематизированная база знаний</span>
+          <h2 class="section-title">Атлас приставок и суффиксов</h2>
+          <p class="lede" style="margin-bottom: var(--space-md);">Правила словообразования, сдвиги ударения и орфографические исключения. Нажмите «Тренировать» на любой карточке, чтобы отработать именно этот аффикс.</p>
+          <div class="filter-bar">
+            <div class="field-group">
+              <label class="field-label" for="atlas-search">Поиск по аффиксу, значению или примеру</label>
+              <input type="search" id="atlas-search" class="input" placeholder="Например: un-, pre-, -ness, -able..." oninput="renderAtlas()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="atlas-group">Группа</label>
+              <select id="atlas-group" class="select" onchange="renderAtlas()">
+                <option value="all">Все группы (приставки и суффиксы)</option>
+                <option value="Negative prefixes">Negative prefixes (отрицательные)</option>
+                <option value="Common prefixes">Common prefixes (смысловые приставки)</option>
+                <option value="Noun formation">Noun formation (существительные)</option>
+                <option value="Adjective formation">Adjective formation (прилагательные)</option>
+                <option value="Verb & Adverb formation">Verb &amp; Adverb formation (глаголы и наречия)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="three-col" id="atlas-grid"></div>
+      </section>
+
+      <!-- 4. MORPHEME LAB -->
+      <section id="view-lab" class="view-section">
+        <div class="tile" style="margin-bottom: var(--space-md);">
+          <span class="eyebrow">Интерактивный конструктор</span>
+          <h2 class="section-title">Лаборатория морфем</h2>
+          <p class="lede">Собирайте слова из основы, приставки и суффикса, проверяйте допустимость сочетаний, чередования букв (<em>happy → happiness</em>, <em>able → inability</em>) и типичные запрещённые формы (<em>*wonderless</em>, <em>*carefull</em>).</p>
+        </div>
+
+        <div class="lab-stage">
+          <div class="tile">
+            <div class="field-group" style="margin-bottom: var(--space-md);">
+              <label class="field-label" for="lab-base-select">1. Выберите исходное слово (Base Word)</label>
+              <select id="lab-base-select" class="select" onchange="onLabBaseChange()"></select>
+            </div>
+
+            <div style="margin-bottom: var(--space-md);">
+              <div class="field-label" style="margin-bottom:6px;">2. Выберите приставку (Prefix)</div>
+              <div class="chip-row" id="lab-prefix-chips"></div>
+            </div>
+
+            <div>
+              <div class="field-label" style="margin-bottom:6px;">3. Выберите суффикс (Suffix)</div>
+              <div class="chip-row" id="lab-suffix-chips"></div>
+            </div>
+          </div>
+
+          <div class="tile" id="lab-output"></div>
+        </div>
+      </section>
+
+      <!-- 5. MISTAKES -->
+      <section id="view-mistakes" class="view-section">
+        <div class="tile" style="margin-bottom: var(--space-md);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+            <div>
+              <span class="eyebrow">Работа над ошибками</span>
+              <h2 class="section-title">Мои проблемные слова</h2>
+              <p class="lede">Слова сохраняются автоматически после промахов. Два верных ответа подряд в режиме «Мои ошибки» снимают слово с повторения и открывают достижение Comeback.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-train-mistakes" onclick="startMode('mistakes')">Тренировать ошибки</button>
+          </div>
+        </div>
+        <div class="tile" id="mistakes-list-wrap"></div>
+      </section>
+
+      <!-- 6. PROGRESS & ACHIEVEMENTS -->
+      <section id="view-progress" class="view-section">
+        <div class="two-col" style="margin-bottom: var(--space-md);">
+          <div class="tile">
+            <span class="eyebrow">Точность по категориям</span>
+            <h2 class="section-title">Аналитика и слабые места</h2>
+            <p class="lede" style="margin-bottom: var(--space-md);" id="prog-weak-summary">Решите первые задания, чтобы увидеть статистику по типам словообразования.</p>
+            <div id="prog-categories"></div>
+          </div>
+
+          <div class="tile">
+            <span class="eyebrow">Личные рекорды · Personal Best</span>
+            <h2 class="section-title">Достижения</h2>
+            <div class="two-col" id="achievements-grid" style="margin-top: var(--space-md);"></div>
+          </div>
+        </div>
+
+        <div class="tile" style="margin-bottom: var(--space-md);">
+          <span class="eyebrow">Журнал тренировок</span>
+          <h2 class="section-title">Недавние сессии</h2>
+          <div class="table-wrap" id="history-table-wrap"></div>
+        </div>
+
+        <div class="tile">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+            <div>
+              <h3 class="tile-title">Управление данными</h3>
+              <p class="lede">Экспортируйте статистику в CSV или сбросьте текущий прогресс.</p>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-secondary" onclick="exportProgressCsv()">Экспорт CSV</button>
+              <button type="button" class="btn btn-danger" id="btn-reset-state" onclick="handleResetClick(this)">Сбросить прогресс</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="source-footer">
+      Источники материалов: Stuart Redman — <em>English Vocabulary in Use: Pre-intermediate and Intermediate</em> (4th ed., Units 70–72); Michael McCarthy, Felicity O'Dell — <em>English Vocabulary in Use: Upper-intermediate</em> (4th ed., Units 70–71); кодификатор и формат заданий 25–29 ЕГЭ по английскому языку.
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       1. KNOWLEDGE BASE: AFFIX ATLAS (ALL AFFIXES COVERED WITH STRICT TASKS)
+       ========================================================================= */
+    const AFFIX_ATLAS = [
+      {
+        id: `un-`, label: `un-`, group: `Negative prefixes`, cat: `Negative prefixes`,
+        meaning: `отрицание или обратное действие (не-, раз-)`,
+        pos: `adj / verb → adj / verb`,
+        stress: `Ударение не меняется: un'lucky, unbe'lievable`,
+        examples: `unhappy, unusual, unexpected, unfair, unlock, unpack, undress, untie`,
+        trap: `Не путайте с in-/dis-: fair → unfair, reliable → unreliable, lock → unlock.`
+      },
+      {
+        id: `dis-`, label: `dis-`, group: `Negative prefixes`, cat: `Negative prefixes`,
+        meaning: `противоположность, отсутствие качества или отмена действия`,
+        pos: `adj / verb → adj / verb`,
+        stress: `Ударение сохраняется на корне: dis'agree, dis'honest`,
+        examples: `dishonest, disorganised, dissimilar, disagree, disappear, disconnect, dislike`,
+        trap: `На ЕГЭ часто проверяют honest → dishonest и agree → disagree.`
+      },
+      {
+        id: `in-`, label: `in-`, group: `Negative prefixes`, cat: `Negative prefixes`,
+        meaning: `отрицание «не-» (или значение «внутрь»: internal, income)`,
+        pos: `adj / noun → adj / noun`,
+        stress: `Ударение на корне: in'correct, in'ability`,
+        examples: `incorrect, inexperienced, inedible, insensitive, inefficient, inability`,
+        trap: `able (adj) → unable, но ability (noun) → inability!`
+      },
+      {
+        id: `im-`, label: `im-`, group: `Negative prefixes`, cat: `Negative prefixes`,
+        meaning: `вариант in- перед корнями на m или p`,
+        pos: `adj → adj`,
+        stress: `Ударение на корне: im'possible, im'patient`,
+        examples: `impossible, impatient, immature, immoral, improbable`,
+        trap: `Перед p/m пишем im-, но pleasant → unpleasant, popular → unpopular!`
+      },
+      {
+        id: `ir-`, label: `ir-`, group: `Negative prefixes`, cat: `Negative prefixes`,
+        meaning: `вариант in- перед корнями на r`,
+        pos: `adj → adj`,
+        stress: `Двойная r на стыке: ir + regular = irregular`,
+        examples: `irregular, irresponsible, irreplaceable, irrelevant`,
+        trap: `Не теряйте вторую r: irresponsible, irreplaceable (но reliable → unreliable!).`
+      },
+      {
+        id: `il-`, label: `il-`, group: `Negative prefixes`, cat: `Negative prefixes`,
+        meaning: `вариант in- перед корнями на l`,
+        pos: `adj → adj`,
+        stress: `Двойная l на стыке: il + legal = illegal`,
+        examples: `illegal, illegible, illiterate, illogical`,
+        trap: `Перед l удваивается l: illegal, но loyal → disloyal, lucky → unlucky.`
+      },
+      {
+        id: `re-`, label: `re-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `повторное действие или возвращение назад («пере-», «снова»)`,
+        pos: `verb → verb`,
+        stress: `Обычно безударная приставка: re'write, re'new`,
+        examples: `rewrite, regain, rearrange, repay, replace, renew, recalculate`,
+        trap: `Смотрите на контекст «again / second time»: had to rewrite the essay.`
+      },
+      {
+        id: `mis-`, label: `mis-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `действие выполнено неправильно, ошибочно`,
+        pos: `verb → verb`,
+        stress: `Ударение на корне: mis'hear, misunder'stand`,
+        examples: `misunderstand, mishear, mistranslate, mislead, mispronounce`,
+        trap: `Отличайте от dis-: mislead (ввести в заблуждение), mishear (ослышаться).`
+      },
+      {
+        id: `over-`, label: `over-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `чрезмерно, слишком много («пере-»)`,
+        pos: `verb / adj → verb / adj`,
+        stress: `Часто второстепенное ударение на over-`,
+        examples: `overcharge, overdo, overtired, oversleep, overeat, overworked`,
+        trap: `Противоположна under-: overpaid vs underpaid, overcooked vs undercooked.`
+      },
+      {
+        id: `under-`, label: `under-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `недостаточно, не в полной мере («недо-»)`,
+        pos: `verb / adj → verb / adj`,
+        stress: `Сохраняется ударение на корне или приставке`,
+        examples: `underworked, underused, undercooked, underpaid, underestimate`,
+        trap: `Часто встречается в связках overworked and underpaid.`
+      },
+      {
+        id: `ex-`, label: `ex-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `«бывший» (через дефис) или «из / наружу» (слитно)`,
+        pos: `noun / verb → noun / verb`,
+        stress: `В значении «бывший» пишется через дефис: ex-wife`,
+        examples: `ex-wife, ex-smoker, ex-boss, ex-husband, extract, exhale`,
+        trap: `Не забудьте дефис со словами-людьми/статусом: ex-president, ex-boss.`
+      },
+      {
+        id: `auto-`, label: `auto-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `сам, собственный, автоматический`,
+        pos: `noun → noun`,
+        stress: `Ударение зависит от слова: 'autograph, auto'biography`,
+        examples: `autograph, auto-pilot, autobiography, automotive`,
+        trap: `Следите за значением «written by oneself» (autobiography).`
+      },
+      {
+        id: `bi-`, label: `bi-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `два, дважды, двусторонний`,
+        pos: `noun / adj → noun / adj`,
+        stress: `Читается /baɪ/: bi'lingual, 'bicycle`,
+        examples: `bicycle, bilateral, biannual, bilingual`,
+        trap: `Отличайте от mono- (один): bilingual (два языка) vs monolingual.`
+      },
+      {
+        id: `pre-`, label: `pre-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `до, заранее, предшествующий`,
+        pos: `noun / adj / verb → noun / adj / verb`,
+        stress: `pre-war (через дефис с war), preconceived (слитно)`,
+        examples: `pre-war, preconceived, pre-judge, preview, historic → prehistoric`,
+        trap: `Антоним — post-: pre-war vs post-war.`
+      },
+      {
+        id: `post-`, label: `post-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `после, последующий`,
+        pos: `noun / adj → noun / adj`,
+        stress: `postgraduate (слитно), post-war (дефис)`,
+        examples: `post-war, postgraduate, post-impressionist, postpone`,
+        trap: `Вторая ступень обучения — postgraduate.`
+      },
+      {
+        id: `anti-`, label: `anti-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `против, противоположный`,
+        pos: `noun / adj → noun / adj`,
+        stress: `anti-war (дефис), antisocial (слитно)`,
+        examples: `anti-war, antisocial, antibiotic, antiseptic`,
+        trap: `Противоположна pro- (в поддержку): anti-war vs pro-government.`
+      },
+      {
+        id: `micro-`, label: `micro-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `маленький, микро-`,
+        pos: `noun / adj → noun / adj`,
+        stress: `Ударение на корне или приставке: 'microwave, micro'scopic`,
+        examples: `microbiology, microchip, microscopic, microwave`,
+        trap: `Классика ЕГЭ по теме науки и технологий.`
+      },
+      {
+        id: `mono-`, label: `mono-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `один, единственный`,
+        pos: `noun / adj → noun / adj`,
+        stress: `Ударение на о или корне: 'monologue, mono'lingual`,
+        examples: `monolingual, monologue, monogamous, monotone`,
+        trap: `В паре с multi- / bi-: speaking only one language = monolingual.`
+      },
+      {
+        id: `multi-`, label: `multi-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `много, многочисленный`,
+        pos: `noun / adj → noun / adj`,
+        stress: `Ударение на корне: multi'national`,
+        examples: `multinational, multimedia, multi-purpose, multicultural`,
+        trap: `Ищите в контексте «in many countries / many cultures».`
+      },
+      {
+        id: `pro-`, label: `pro-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `в поддержку, «за»`,
+        pos: `noun / adj → adj`,
+        stress: `Пишется через дефис с прилагательными стран/групп: pro-American`,
+        examples: `pro-government, pro-revolutionary, pro-American`,
+        trap: `В контексте «in favour of» выбирайте pro-, а не anti-.`
+      },
+      {
+        id: `pseudo-`, label: `pseudo-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `ложный, мнимый, псевдо-`,
+        pos: `noun / adj → noun / adj`,
+        stress: `Начальное p не читается: /ˈsjuːdəʊ/`,
+        examples: `pseudo-scientific, pseudo-intellectual, pseudonym`,
+        trap: `Подсказка в тексте: «claims to be, but is not really».`
+      },
+      {
+        id: `semi-`, label: `semi-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `половина, полу-`,
+        pos: `noun / adj → noun / adj`,
+        stress: `Многие слова пишутся через дефис: semi-final`,
+        examples: `semi-circular, semi-final, semi-detached`,
+        trap: `Полуфинал или дом на две семьи (semi-detached).`
+      },
+      {
+        id: `sub-`, label: `sub-`, group: `Common prefixes`, cat: `Common prefixes`,
+        meaning: `под, ниже, подразделение`,
+        pos: `noun / adj → noun / adj`,
+        stress: `Ударение на корне или приставке: 'subway, subdi'vision`,
+        examples: `subway, submarine, subdivision, subtitle`,
+        trap: `Подземный переход / метро = subway.`
+      },
+      {
+        id: `-tion/-ion`, label: `-tion / -sion / -ion`, group: `Noun formation`, cat: `Noun formation`,
+        meaning: `процесс или результат действия (от глаголов)`,
+        pos: `verb → noun`,
+        stress: `Ударение сдвигается на слог перед суффиксом: re'lax → relax'ation`,
+        examples: `invention, discussion, translation, relaxation, hesitation, pollution, admission`,
+        trap: `Остерегайтесь чередований: admit → admission, relax → relaxation, hesitate → hesitation.`
+      },
+      {
+        id: `-ment`, label: `-ment`, group: `Noun formation`, cat: `Noun formation`,
+        meaning: `результат, процесс или орган управления`,
+        pos: `verb → noun`,
+        stress: `Ударение не сдвигается: im'prove → im'provement`,
+        examples: `improvement, government, management, development, arrangement, excitement, replacement`,
+        trap: `Не путайте с -tion: arrange → arrangement, manage → management.`
+      },
+      {
+        id: `-ness`, label: `-ness`, group: `Noun formation`, cat: `Noun formation`,
+        meaning: `качество или состояние (от прилагательных)`,
+        pos: `adj → noun`,
+        stress: `Ударение сохраняется: 'happy → 'happiness`,
+        examples: `weakness, happiness, illness, fitness, sadness, laziness, goodness`,
+        trap: `Согласная + y меняется на i: happy → happiness, lazy → laziness!`
+      },
+      {
+        id: `-ity`, label: `-ity`, group: `Noun formation`, cat: `Noun formation`,
+        meaning: `абстрактное качество или способность`,
+        pos: `adj → noun`,
+        stress: `Ударение сдвигается перед -ity: 'stupid → stu'pidity, 'flexible → flexi'bility`,
+        examples: `stupidity, popularity, similarity, ability, activity, flexibility, scarcity`,
+        trap: `Осторожно с основой: able → ability, scarce → scarcity, active → activity.`
+      },
+      {
+        id: `-er/-or`, label: `-er / -or`, group: `Noun formation`, cat: `Noun formation`,
+        meaning: `деятель (профессия) или прибор, выполняющий действие`,
+        pos: `verb / noun → noun`,
+        stress: `Ударение обычно сохраняется: trans'late → trans'lator`,
+        examples: `dancer, singer, footballer, stapler, dishwasher, actor, translator, director, donor`,
+        trap: `Запоминайте слова на -or: actor, director, translator, supervisor, advisor, donor.`
+      },
+      {
+        id: `-ee`, label: `-ee`, group: `Noun formation`, cat: `Noun formation`,
+        meaning: `человек, на которого направлено действие (получатель)`,
+        pos: `verb → noun`,
+        stress: `Ударение падает на -ee: employ'ee, pay'ee`,
+        examples: `employee, addressee, payee, interviewee, trainee`,
+        trap: `Контраст: employer (кто нанимает) vs employee (кого наняли).`
+      },
+      {
+        id: `-ist/-ism`, label: `-ist / -ism`, group: `Noun formation`, cat: `Noun formation`,
+        meaning: `профессия/музыкант/сторонник (-ist) и учение/сфера (-ism)`,
+        pos: `noun → noun`,
+        stress: `piano → 'pianist, eco'nomics → e'conomist`,
+        examples: `artist, scientist, economist, pianist, violinist, typist, journalist, journalism`,
+        trap: `science → scientist, economy → economist, piano → pianist.`
+      },
+      {
+        id: `-hood/-ship`, label: `-hood / -ship`, group: `Noun formation`, cat: `Noun formation`,
+        meaning: `период жизни (-hood) и статус/отношения (-ship)`,
+        pos: `noun → abstract noun`,
+        stress: `Ударение на корне: 'childhood, 'friendship`,
+        examples: `childhood, motherhood, brotherhood, friendship, partnership, membership`,
+        trap: `Не путайте значения: child → childhood, friend → friendship.`
+      },
+      {
+        id: `-al`, label: `-al`, group: `Adjective formation`, cat: `Adjective formation`,
+        meaning: `прилагательное «относящийся к…» (иногда сущ.: refusal, arrival)`,
+        pos: `noun → adj (или verb → noun)`,
+        stress: `music → 'musical, 'politics → po'litical`,
+        examples: `musical, political, electrical, personal, annual, national, cultural, traditional, emotional`,
+        trap: `nature → natural (без e), politics → political, refuse → refusal.`
+      },
+      {
+        id: `-able/-ible`, label: `-able / -ible`, group: `Adjective formation`, cat: `Adjective formation`,
+        meaning: `способный быть подвергнутым действию / обладающий качеством`,
+        pos: `verb / noun → adj`,
+        stress: `Ударение обычно на корне: 'comfortable, 'reliable`,
+        examples: `comfortable, enjoyable, reliable, suitable, fashionable, reasonable, sociable, forgivable, edible, flexible`,
+        trap: `Орфография: rely → reliable, enjoy → enjoyable, eat → edible, comfort → comfortable (не *confortable).`
+      },
+      {
+        id: `-ful`, label: `-ful`, group: `Adjective formation`, cat: `Adjective formation`,
+        meaning: `полный какого-либо качества`,
+        pos: `noun / verb → adj`,
+        stress: `Ударение на корне: 'useful, 'careful`,
+        examples: `colourful, helpful, peaceful, useful, painful, careful, wonderful, beautiful, hopeful`,
+        trap: `ТОЛЬКО одна буква l: careful, useful, peaceful (НИКОГДА *carefull)! beauty → beautiful.`
+      },
+      {
+        id: `-less`, label: `-less`, group: `Adjective formation`, cat: `Adjective formation`,
+        meaning: `без чего-либо, лишённый качества`,
+        pos: `noun → adj`,
+        stress: `Ударение на корне: 'useless, 'careless`,
+        examples: `useless, painless, careless, harmless, homeless`,
+        trap: `Не ко всем -ful есть пара на -less! Верно: useful/useless, painful/painless, careful/careless. НЕТ *wonderless или *beautiless!`
+      },
+      {
+        id: `-y`, label: `-y`, group: `Adjective formation`, cat: `Adjective formation`,
+        meaning: `характеризующийся чем-либо (часто погода и свойства)`,
+        pos: `noun → adj`,
+        stress: `Ударение на корне: 'cloudy, 'foggy`,
+        examples: `cloudy, windy, foggy, rainy, sunny, healthy, wealthy`,
+        trap: `Удвоение согласной в коротком закрытом слоге: fog → foggy, sun → sunny.`
+      },
+      {
+        id: `-ous`, label: `-ous`, group: `Adjective formation`, cat: `Adjective formation`,
+        meaning: `обладающий выраженным качеством`,
+        pos: `noun → adj`,
+        stress: `fame → 'famous, 'danger → 'dangerous`,
+        examples: `famous, dangerous, delicious, outrageous, furious`,
+        trap: `Чередования: fame → famous (без e), fury → furious (y → i).`
+      },
+      {
+        id: `-ive`, label: `-ive`, group: `Adjective formation`, cat: `Adjective formation`,
+        meaning: `склонный к действию, активный`,
+        pos: `verb / noun → adj`,
+        stress: `at'tract → at'tractive, pro'duce → pro'ductive`,
+        examples: `attractive, creative, active, passive, productive, effective`,
+        trap: `create → creative (e опускается), produce → productive.`
+      },
+      {
+        id: `-ish`, label: `-ish`, group: `Adjective formation`, cat: `Adjective formation`,
+        meaning: `приблизительно, «около», слегка (разговорный суффикс)`,
+        pos: `adj / noun / num → adj`,
+        stress: `Ударение на корне: 'reddish, 'thirtyish`,
+        examples: `reddish, thirtyish, eightish, childish, stylish`,
+        trap: `В слове reddish удваивается d!`
+      },
+      {
+        id: `-ise/-ize`, label: `-ise / -ize`, group: `Verb & Adverb formation`, cat: `Verb formation`,
+        meaning: `делать каким-либо, приводить в состояние`,
+        pos: `adj / noun → verb`,
+        stress: `Ударение на корне: 'modernise, in'dustrialise`,
+        examples: `modernise, commercialise, industrialise, computerise, organise`,
+        trap: `В британском варианте чаще -ise (modernise), в американском -ize (modernize).`
+      },
+      {
+        id: `-ify`, label: `-ify`, group: `Verb & Adverb formation`, cat: `Verb formation`,
+        meaning: `превращать, наделять качеством`,
+        pos: `adj / noun → verb`,
+        stress: `Ударение перед -ify: 'beautify, 'purify, 'terrify`,
+        examples: `beautify, purify, terrify, simplify, clarify`,
+        trap: `beauty → beautify, terror → terrify.`
+      },
+      {
+        id: `-ly`, label: `-ly`, group: `Verb & Adverb formation`, cat: `Adverb formation`,
+        meaning: `наречие образа действия («как?» — -о/-е)`,
+        pos: `adj → adv`,
+        stress: `Ударение на корне: 'slowly, 'carefully`,
+        examples: `slowly, carefully, unexpectedly, completely, unfortunately, equally`,
+        trap: `true → truly (e выпадает), happy → happily (y → i), basic → basically (-ally).`
+      }
+    ];
+
+    /* =========================================================================
+       2. TRAINING TASKS DATABASE (EVERY ATLAS AFFIX HAS >= 2 DEDICATED ITEMS)
+       ========================================================================= */
+    const TASKS = [
+      // un-
+      { id:`t01`, b:`HAPPY`, ans:`unhappy`, af:`un-`, cat:`Negative prefixes`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`Why did Mark look so ______ after reading the message?`, ex:`un- образует антоним прилагательного: happy → unhappy (несчастный).` },
+      { id:`t02`, b:`USUAL`, ans:`unusual`, af:`un-`, cat:`Negative prefixes`, th:`Culture`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`Xerxes is a very ______ name in modern Britain.`, ex:`unusual — необычный, редкий (от usual).` },
+      { id:`t03`, b:`LOCK`, ans:`unlock`, af:`un-`, cat:`Negative prefixes`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`I couldn't ______ the front door because I had lost my key.`, ex:`С глаголами un- означает обратное действие: lock (запереть) → unlock (отпереть).` },
+      { id:`t04`, b:`PACK`, ans:`unpack`, af:`un-`, cat:`Negative prefixes`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`As soon as she got to the hotel, she began to ______ her suitcase.`, ex:`pack → unpack (распаковать вещи).` },
+      // dis-
+      { id:`t05`, b:`HONEST`, ans:`dishonest`, af:`dis-`, cat:`Negative prefixes`, th:`Society`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`Dan drank all the milk and lied about it; that was really ______.`, ex:`К прилагательному honest добавляется приставка dis-: dishonest (нечестный).` },
+      { id:`t06`, b:`AGREE`, ans:`disagree`, af:`dis-`, cat:`Negative prefixes`, th:`Society`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`I completely ______ with his opinion on school uniforms.`, ex:`Глагол agree образует антоним через dis-: disagree.` },
+      { id:`t07`, b:`CONNECT`, ans:`disconnected`, af:`dis-`, cat:`Negative prefixes`, th:`Everyday life`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`His phone was ______ because he forgot to pay the monthly bill.`, ex:`Требуется причастие/пассив после was: disconnect → disconnected.` },
+      // in-
+      { id:`t08`, b:`CORRECT`, ans:`incorrect`, af:`in-`, cat:`Negative prefixes`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`I got eight answers right, but the last two were ______.`, ex:`correct → incorrect (неверный, неправильный).` },
+      { id:`t09`, b:`ABILITY`, ans:`inability`, af:`in-`, cat:`Negative prefixes`, th:`Work`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`I am frustrated by my ______ to fix this computer program.`, ex:`Внимание: прилагательное able → unable, но существительное ability → inability!` },
+      { id:`t10`, b:`EXPERIENCED`, ans:`inexperienced`, af:`in-`, cat:`Negative prefixes`, th:`Work`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`The new intern is keen to learn, though still quite ______.`, ex:`experienced → inexperienced (неопытный).` },
+      // im-
+      { id:`t11`, b:`POSSIBLE`, ans:`impossible`, af:`im-`, cat:`Negative prefixes`, th:`Science`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`Without a spacesuit, it is ______ to survive outside the station.`, ex:`Перед p приставка in- переходит в im-: impossible.` },
+      { id:`t12`, b:`PATIENT`, ans:`impatient`, af:`im-`, cat:`Negative prefixes`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`Don't be so ______ — the train will arrive in five minutes.`, ex:`Перед p пишем im-: patient → impatient.` },
+      { id:`t13`, b:`PROBABLE`, ans:`improbable`, af:`im-`, cat:`Negative prefixes`, th:`Science`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`The scientists admitted that such an outcome seemed highly ______.`, ex:`Перед p используем im-: probable → improbable.` },
+      // ir-
+      { id:`t14`, b:`REGULAR`, ans:`irregular`, af:`ir-`, cat:`Negative prefixes`, th:`Culture`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`Students must memorise a list of ______ verbs before the test.`, ex:`Перед r приставка превращается в ir-, образуя удвоенную r: irregular.` },
+      { id:`t15`, b:`RESPONSIBLE`, ans:`irresponsible`, af:`ir-`, cat:`Negative prefixes`, th:`Society`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`Leaving a campfire unattended in a dry forest is completely ______.`, ex:`Перед r ставим ir- (две r): irresponsible.` },
+      { id:`t16`, b:`REPLACEABLE`, ans:`irreplaceable`, af:`ir-`, cat:`Negative prefixes`, th:`Culture`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`The museum lost several ______ paintings during the fire.`, ex:`ir + replaceable = irreplaceable (незаменимый).` },
+      // il-
+      { id:`t17`, b:`LEGAL`, ans:`illegal`, af:`il-`, cat:`Negative prefixes`, th:`Society`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`It is ______ in most countries to ride a motorbike without a helmet.`, ex:`Перед l пишется il- (две l): illegal.` },
+      { id:`t18`, b:`LITERATE`, ans:`illiterate`, af:`il-`, cat:`Negative prefixes`, th:`Society`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`Two centuries ago, a large share of the population was ______.`, ex:`il + literate = illiterate (неграмотный).` },
+      { id:`t19`, b:`LEGIBLE`, ans:`illegible`, af:`il-`, cat:`Negative prefixes`, th:`Everyday life`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`The doctor's handwriting on the prescription was almost ______.`, ex:`legible → illegible (неразборчивый).` },
+      // re-
+      { id:`t20`, b:`WRITE`, ans:`rewrite`, af:`re-`, cat:`Common prefixes`, th:`Culture`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`My first draft was weak, so the teacher asked me to ______ the essay.`, ex:`re- означает «сделать заново»: write → rewrite.` },
+      { id:`t21`, b:`ARRANGE`, ans:`rearrange`, af:`re-`, cat:`Common prefixes`, th:`Everyday life`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`We need to ______ the chairs in the hall before the guests arrive.`, ex:`rearrange — переставить, организовать заново.` },
+      { id:`t22`, b:`NEW`, ans:`renew`, af:`re-`, cat:`Common prefixes`, th:`Work`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`Remember to ______ your library card before the end of September.`, ex:`new → renew (продлить, обновить).` },
+      // mis-
+      { id:`t23`, b:`UNDERSTAND`, ans:`misunderstood`, af:`mis-`, cat:`Common prefixes`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`I am afraid I ______ what he said because of the noisy room.`, ex:`Прошедшее время + приставка ошибки mis-: misunderstood.` },
+      { id:`t24`, b:`HEAR`, ans:`misheard`, af:`mis-`, cat:`Common prefixes`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`She ______ his name and thought he said Rita instead of Brita.`, ex:`Неправильный глагол hear в Past Simple: mishear → misheard.` },
+      { id:`t25`, b:`LEAD`, ans:`misleading`, af:`mis-`, cat:`Common prefixes`, th:`Society`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`The advertisement gave ______ information about the actual price.`, ex:`Нужно прилагательное «вводящий в заблуждение»: mislead → misleading.` },
+      // over-
+      { id:`t26`, b:`CHARGE`, ans:`overcharged`, af:`over-`, cat:`Common prefixes`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`When I checked the receipt, I realised the café had ______ me by 500 rubles.`, ex:`over- = «слишком много»: overcharged (взяли лишнюю плату).` },
+      { id:`t27`, b:`SLEEP`, ans:`overslept`, af:`over-`, cat:`Common prefixes`, th:`Everyday life`, lvl:`B2`, src:`generated practice`, tr:true, q:`I forgot to set my alarm clock and ______ for half an hour.`, ex:`Неправильный глагол в Past Simple: oversleep → overslept (проспать).` },
+      { id:`t28`, b:`TIRED`, ans:`overtired`, af:`over-`, cat:`Common prefixes`, th:`Health`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`After working twelve hours straight, the surgeon felt completely ______.`, ex:`overtired — переутомлённый.` },
+      // under-
+      { id:`t29`, b:`PAY`, ans:`underpaid`, af:`under-`, cat:`Common prefixes`, th:`Work`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`Many nurses feel overworked and ______ despite their crucial role.`, ex:`В паре с overworked требуется форма под ударением на недостаточности: underpaid.` },
+      { id:`t30`, b:`COOK`, ans:`undercooked`, af:`under-`, cat:`Common prefixes`, th:`Health`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`Eating ______ meat can be dangerous for your stomach.`, ex:`under- = «недостаточно»: undercooked (недоготовленный).` },
+      { id:`t31`, b:`USE`, ans:`underused`, af:`under-`, cat:`Common prefixes`, th:`Work`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`The new sports hall remains ______ because few students know about it.`, ex:`underused — недостаточно используемый.` },
+      // ex-
+      { id:`t32`, b:`BOSS`, ans:`ex-boss`, af:`ex-`, cat:`Common prefixes`, th:`Work`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`She still keeps in touch with her ______ for career advice.`, ex:`ex- со значением «бывший» пишется через дефис: ex-boss.` },
+      { id:`t33`, b:`SMOKER`, ans:`ex-smoker`, af:`ex-`, cat:`Common prefixes`, th:`Health`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`As an ______, he knows how hard it is to give up the habit.`, ex:`ex-smoker — бывший курильщик (дефис обязателен).` },
+      { id:`t34`, b:`HUSBAND`, ans:`ex-husband`, af:`ex-`, cat:`Common prefixes`, th:`Society`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`She stays on friendly terms with her ______ for the children's sake.`, ex:`«Man who used to be her husband» = ex-husband.` },
+      // auto-
+      { id:`t35`, b:`BIOGRAPHY`, ans:`autobiography`, af:`auto-`, cat:`Common prefixes`, th:`Culture`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`The famous film director wrote a fascinating ______ about her early years.`, ex:`auto- («сам») + biography = autobiography (автобиография).` },
+      { id:`t36`, b:`PILOT`, ans:`auto-pilot`, alts:[`autopilot`], af:`auto-`, cat:`Common prefixes`, th:`Science`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`On long ocean flights, planes are often flown on ______ for hours.`, ex:`auto-pilot (или autopilot) — автопилот.` },
+      { id:`t37`, b:`GRAPH`, ans:`autograph`, af:`auto-`, cat:`Common prefixes`, th:`Culture`, lvl:`B1`, src:`generated practice`, tr:false, q:`Hundreds of fans waited outside the stadium to get the singer's ______.`, ex:`auto- + graph = autograph (автограф).` },
+      // bi-
+      { id:`t38`, b:`LINGUAL`, ans:`bilingual`, af:`bi-`, cat:`Common prefixes`, th:`Culture`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`Growing up in Wales, Mia became completely ______ in English and Welsh.`, ex:`bi- = «два»: bilingual (двуязычный).` },
+      { id:`t39`, b:`ANNUAL`, ans:`biannual`, af:`bi-`, cat:`Common prefixes`, th:`Work`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`The company holds a ______ conference in May and November every year.`, ex:`bi- + annual = biannual (проходящий дважды в год).` },
+      { id:`t40`, b:`LATERAL`, ans:`bilateral`, af:`bi-`, cat:`Common prefixes`, th:`Society`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`Both countries signed a ______ trade agreement yesterday.`, ex:`bilateral — двусторонний.` },
+      // pre-
+      { id:`t41`, b:`WAR`, ans:`pre-war`, af:`pre-`, cat:`Common prefixes`, th:`Culture`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`The exhibition displays rare photographs of ______ London from 1935.`, ex:`pre- = «до»: pre-war (довоенный, пишется через дефис).` },
+      { id:`t42`, b:`HISTORIC`, ans:`prehistoric`, af:`pre-`, cat:`Common prefixes`, th:`Science`, lvl:`B2`, src:`generated practice`, tr:false, q:`Archaeologists discovered tools dating back to ______ times.`, ex:`prehistoric — доисторический.` },
+      { id:`t43`, b:`JUDGE`, ans:`pre-judge`, alts:[`prejudge`], af:`pre-`, cat:`Common prefixes`, th:`Society`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`Try not to ______ people before you actually talk to them.`, ex:`pre-judge (prejudge) — судить заранее, предвзято.` },
+      // post-
+      { id:`t44`, b:`GRADUATE`, ans:`postgraduate`, af:`post-`, cat:`Common prefixes`, th:`Work`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`After finishing her bachelor's degree, Nora became a ______ student.`, ex:`post- = «после»: postgraduate (аспирант/магистрант).` },
+      { id:`t45`, b:`WAR`, ans:`post-war`, af:`post-`, cat:`Common prefixes`, th:`Culture`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`The museum wing covers ______ reconstruction in Europe after 1945.`, ex:`post-war — послевоенный (пишется через дефис).` },
+      { id:`t46`, b:`PONE`, ans:`postpone`, af:`post-`, cat:`Common prefixes`, th:`Work`, lvl:`B2`, src:`generated practice`, tr:false, q:`Bad weather forced the organisers to ______ the outdoor match until Sunday.`, ex:`postpone — отложить на более позднее время.` },
+      // anti-
+      { id:`t47`, b:`SOCIAL`, ans:`antisocial`, af:`anti-`, cat:`Common prefixes`, th:`Society`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`Playing loud music at 3 a.m. is considered ______ behaviour.`, ex:`anti- = «против»: antisocial (антиобщественный).` },
+      { id:`t48`, b:`SEPTIC`, ans:`antiseptic`, af:`anti-`, cat:`Common prefixes`, th:`Health`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`Always apply an ______ cream to a small cut to prevent infection.`, ex:`antiseptic — антисептический (против инфекции).` },
+      { id:`t49`, b:`WAR`, ans:`anti-war`, af:`anti-`, cat:`Common prefixes`, th:`Society`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`Thousands of citizens joined the peaceful ______ demonstration.`, ex:`anti-war — антивоенный (через дефис).` },
+      // micro-
+      { id:`t50`, b:`WAVE`, ans:`microwave`, af:`micro-`, cat:`Common prefixes`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`You can heat up the soup in the ______ in just two minutes.`, ex:`micro- = «маленький/микро»: microwave (микроволновка).` },
+      { id:`t51`, b:`SCOPE`, ans:`microscopic`, af:`micro-`, cat:`Common prefixes`, th:`Science`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`Bacteria are ______ organisms invisible to the naked eye.`, ex:`Нужно прилагательное: micro- + scope + -ic = microscopic.` },
+      { id:`t52`, b:`BIOLOGY`, ans:`microbiology`, af:`micro-`, cat:`Common prefixes`, th:`Science`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`She decided to study ______ to research new vaccines.`, ex:`microbiology — микробиология.` },
+      // mono-
+      { id:`t53`, b:`LINGUAL`, ans:`monolingual`, af:`mono-`, cat:`Common prefixes`, th:`Culture`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`An English-only ______ dictionary explains words using simpler English.`, ex:`mono- = «один»: monolingual (одноязычный).` },
+      { id:`t54`, b:`TONE`, ans:`monotone`, af:`mono-`, cat:`Common prefixes`, th:`Culture`, lvl:`B2`, src:`generated practice`, tr:false, q:`Speaking in a flat ______ makes even an interesting lecture sound dull.`, ex:`monotone — монотонность, один тон.` },
+      // multi-
+      { id:`t55`, b:`NATIONAL`, ans:`multinational`, af:`multi-`, cat:`Common prefixes`, th:`Work`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`Olivia works for a ______ corporation with offices in thirty countries.`, ex:`multi- = «много»: multinational (транснациональная).` },
+      { id:`t56`, b:`MEDIA`, ans:`multimedia`, af:`multi-`, cat:`Common prefixes`, th:`Science`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`The science museum opened an interactive ______ gallery.`, ex:`multimedia — мультимедийный.` },
+      { id:`t57`, b:`PURPOSE`, ans:`multi-purpose`, alts:[`multipurpose`], af:`multi-`, cat:`Common prefixes`, th:`Everyday life`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`This ______ tool can open bottles, tighten screws and cut wire.`, ex:`multi-purpose — многофункциональный.` },
+      // pro-
+      { id:`t58`, b:`GOVERNMENT`, ans:`pro-government`, af:`pro-`, cat:`Common prefixes`, th:`Society`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`The newspaper published a strongly ______ editorial on the tax reform.`, ex:`pro- = «в поддержку»: pro-government (через дефис).` },
+      { id:`t59`, b:`AMERICAN`, ans:`pro-American`, af:`pro-`, cat:`Common prefixes`, th:`Society`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`Critics described his foreign policy stance as clearly ______.`, ex:`В контексте «in favour of» перед именем собственным пишем pro-American.` },
+      // pseudo-
+      { id:`t60`, b:`SCIENTIFIC`, ans:`pseudo-scientific`, af:`pseudo-`, cat:`Common prefixes`, th:`Science`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`Avoid trusting ______ claims that have never been tested in a lab.`, ex:`pseudo- («ложный») + scientific = pseudo-scientific.` },
+      { id:`t61`, b:`INTELLECTUAL`, ans:`pseudo-intellectual`, af:`pseudo-`, cat:`Common prefixes`, th:`Culture`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`The review mocked the film's ______ dialogue as empty jargon.`, ex:`pseudo-intellectual — псевдоинтеллектуальный.` },
+      // semi-
+      { id:`t62`, b:`FINAL`, ans:`semi-final`, alts:[`semifinal`], af:`semi-`, cat:`Common prefixes`, th:`Everyday life`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`Our school football team reached the ______ of the regional cup.`, ex:`semi- = «половина»: semi-final (полуфинал).` },
+      { id:`t63`, b:`CIRCULAR`, ans:`semi-circular`, alts:[`semicircular`], af:`semi-`, cat:`Common prefixes`, th:`Culture`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`The ancient theatre seats were arranged in a ______ shape.`, ex:`semi-circular — полукруглый.` },
+      { id:`t64`, b:`DETACHED`, ans:`semi-detached`, af:`semi-`, cat:`Common prefixes`, th:`Everyday life`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`They bought a cosy ______ house in a quiet suburb of Leeds.`, ex:`semi-detached — дом на две семьи с общей стеной.` },
+      // sub-
+      { id:`t65`, b:`WAY`, ans:`subway`, af:`sub-`, cat:`Common prefixes`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`In New York, the fastest way to cross Manhattan is by ______.`, ex:`sub- («под») + way = subway (метро / подземный переход).` },
+      { id:`t66`, b:`MARINE`, ans:`submarine`, af:`sub-`, cat:`Common prefixes`, th:`Science`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`Explorers used a deep-sea ______ to film the ocean trench.`, ex:`submarine — подводная лодка.` },
+      // -tion / -ion
+      { id:`t67`, b:`INVENT`, ans:`invention`, af:`-tion/-ion`, cat:`Noun formation`, th:`Science`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`The printing press was a life-changing ______ in human history.`, ex:`verb invent → noun invention (изобретение).` },
+      { id:`t68`, b:`RELAX`, ans:`relaxation`, af:`-tion/-ion`, cat:`Noun formation`, th:`Health`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`Proper ______ before bedtime helps improve the quality of sleep.`, ex:`Внимание на основу: relax → relaxation (не *relaxion)!` },
+      { id:`t69`, b:`HESITATE`, ans:`hesitation`, af:`-tion/-ion`, cat:`Noun formation`, th:`Everyday life`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`She accepted the job offer without a moment's ______.`, ex:`hesitate → hesitation (конечная e убирается перед -ation).` },
+      { id:`t70`, b:`ADMIT`, ans:`admission`, af:`-tion/-ion`, cat:`Noun formation`, th:`Culture`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`The club refuses ______ to anyone not wearing proper sports shoes.`, ex:`Неправильное чередование: admit → admission (вход, допуск).` },
+      // -ment
+      { id:`t71`, b:`IMPROVE`, ans:`improvement`, af:`-ment`, cat:`Noun formation`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`By the end of the term, we saw a huge ______ in her writing.`, ex:`improve → improvement (улучшение).` },
+      { id:`t72`, b:`DEVELOP`, ans:`development`, af:`-ment`, cat:`Noun formation`, th:`Science`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`The lab needs extra funding for software ______.`, ex:`develop → development (разработка, развитие).` },
+      { id:`t73`, b:`ARRANGE`, ans:`arrangement`, af:`-ment`, cat:`Noun formation`, th:`Work`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`The floral ______ on the reception desk looked fresh and bright.`, ex:`arrange → arrangement (сохраняем e перед согласным суффиксом).` },
+      // -ness
+      { id:`t74`, b:`HAPPY`, ans:`happiness`, af:`-ness`, cat:`Noun formation`, th:`Health`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`Her ______ is all that truly matters to her family.`, ex:`y после согласной меняется на i: happy → happiness!` },
+      { id:`t75`, b:`LAZY`, ans:`laziness`, af:`-ness`, cat:`Noun formation`, th:`Work`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`His only fault is his ______ when deadlines are far away.`, ex:`y → i перед -ness: lazy → laziness.` },
+      { id:`t76`, b:`ILL`, ans:`illness`, af:`-ness`, cat:`Noun formation`, th:`Health`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`Fortunately, it wasn't a serious ______ and he recovered quickly.`, ex:`ill → illness (болезнь).` },
+      // -ity
+      { id:`t77`, b:`POPULAR`, ans:`popularity`, af:`-ity`, cat:`Noun formation`, th:`Culture`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`Snowboarding is rapidly growing in ______ among teenagers.`, ex:`popular → popularity (ударение сдвигается на -lar-).` },
+      { id:`t78`, b:`SCARCE`, ans:`scarcity`, af:`-ity`, cat:`Noun formation`, th:`Society`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`Water ______ is becoming a major problem in arid regions.`, ex:`scarce → scarcity (конечная e убирается перед -ity).` },
+      { id:`t79`, b:`FLEXIBLE`, ans:`flexibility`, af:`-ity`, cat:`Noun formation`, th:`Health`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`Regular stretching increases your ______ and prevents injury.`, ex:`-ble меняется на -bil- перед -ity: flexible → flexibility.` },
+      // -er / -or
+      { id:`t80`, b:`TRANSLATE`, ans:`translator`, af:`-er/-or`, cat:`Noun formation`, th:`Work`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`Someone is working as a literary ______ on her new novel right now.`, ex:`Запомните суффикс -or: translate → translator (не *translater).` },
+      { id:`t81`, b:`WASH`, ans:`dishwasher`, af:`-er/-or`, cat:`Noun formation`, th:`Everyday life`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`We finally bought a ______ so nobody has to scrub plates by hand.`, ex:`В контексте прибора: dish + wash + -er = dishwasher.` },
+      { id:`t82`, b:`DONATE`, ans:`donor`, af:`-er/-or`, cat:`Noun formation`, th:`Health`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`Every blood ______ receives a quick health check beforehand.`, ex:`donate → donor (суффикс -or, буква e опускается).` },
+      // -ee
+      { id:`t83`, b:`PAY`, ans:`payee`, af:`-ee`, cat:`Noun formation`, th:`Work`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`Please write the name of the ______ clearly on the bank cheque.`, ex:`Тот, кому платят («to whom money is paid») — payee.` },
+      { id:`t84`, b:`ADDRESS`, ans:`addressee`, af:`-ee`, cat:`Noun formation`, th:`Everyday life`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`The courier can only hand this parcel directly to the ______.`, ex:`Получатель письма/посылки — addressee.` },
+      { id:`t85`, b:`EMPLOY`, ans:`employees`, af:`-ee`, cat:`Noun formation`, th:`Work`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`The firm offered flexible hours to all 200 ______ in the office.`, ex:`Существительное во мн. ч. для работников: employees.` },
+      // -ist / -ism
+      { id:`t86`, b:`ECONOMICS`, ans:`economists`, af:`-ist/-ism`, cat:`Noun formation`, th:`Society`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`The minister met with bankers and ______ to discuss inflation.`, ex:`Множественное число людей профессии: economist → economists.` },
+      { id:`t87`, b:`SCIENCE`, ans:`scientist`, af:`-ist/-ism`, cat:`Noun formation`, th:`Science`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`Marie Curie remains the most inspiring ______ in modern physics.`, ex:`Особое образование: science → scientist (не *sciencer).` },
+      { id:`t88`, b:`PIANO`, ans:`pianist`, af:`-ist/-ism`, cat:`Noun formation`, th:`Culture`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`She has performed worldwide as a classical concert ______.`, ex:`Музыкант — piano → pianist.` },
+      // -hood / -ship
+      { id:`t89`, b:`CHILD`, ans:`childhood`, af:`-hood/-ship`, cat:`Noun formation`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`I have wonderful memories of my ______ in a seaside village.`, ex:`Период жизни: child → childhood.` },
+      { id:`t90`, b:`FRIEND`, ans:`friendship`, af:`-hood/-ship`, cat:`Noun formation`, th:`Society`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`True ______ is built on trust and mutual respect.`, ex:`Статус/отношения: friend → friendship.` },
+      // -al
+      { id:`t91`, b:`TRADITION`, ans:`traditional`, af:`-al`, cat:`Adjective formation`, th:`Culture`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`Children wear ______ clothes and perform folk dances at the festival.`, ex:`tradition → traditional (традиционный).` },
+      { id:`t92`, b:`REFUSE`, ans:`refusal`, af:`-al`, cat:`Noun formation`, th:`Society`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`His sudden ______ to join the project surprised the entire team.`, ex:`Внимание: -al также образует существительные от глаголов: refuse → refusal!` },
+      // -able / -ible
+      { id:`t93`, b:`FORGET`, ans:`unforgettable`, af:`-able/-ible`, cat:`Mixed word formation`, th:`Culture`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`Travelling across Lake Baikal in winter was an ______ experience.`, ex:`Нужно «незабываемый»: un- + forget + t + -able = unforgettable (удвоение t!).` },
+      { id:`t94`, b:`RELY`, ans:`reliable`, af:`-able/-ible`, cat:`Adjective formation`, th:`Science`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`We have never had problems with this car; it is extremely ______.`, ex:`y меняется на i: rely → reliable.` },
+      { id:`t95`, b:`EAT`, ans:`edible`, af:`-able/-ible`, cat:`Adjective formation`, th:`Health`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`Are these wild forest berries safe and ______?`, ex:`Исключение из таблицы суффиксов: eat → edible (съедобный)!` },
+      // -ful
+      { id:`t96`, b:`CARE`, ans:`careful`, af:`-ful`, cat:`Adjective formation`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`You must be very ______ when driving on icy roads.`, ex:`Суффикс -ful всегда с одной l: careful (НЕ *carefull)!` },
+      { id:`t97`, b:`PEACE`, ans:`peaceful`, af:`-ful`, cat:`Adjective formation`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`After the busy city, the mountain village felt wonderfully ______.`, ex:`peace + -ful = peaceful (одна l, e сохраняется!).` },
+      // -less
+      { id:`t98`, b:`USE`, ans:`useless`, af:`-less`, cat:`Adjective formation`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`This suitcase is completely ______; the zip is broken and it won't close.`, ex:`-less = «без пользы»: use → useless (бесполезный).` },
+      { id:`t99`, b:`HARM`, ans:`harmless`, af:`-less`, cat:`Adjective formation`, th:`Science`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`Despite looking scary, most garden spiders are completely ______.`, ex:`harm → harmless (безвредный).` },
+      // -y
+      { id:`t100`, b:`FOG`, ans:`foggy`, af:`-y`, cat:`Adjective formation`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`Visibility was poor on the motorway due to the ______ morning.`, ex:`Короткий закрытый слог удваивает g: fog → foggy.` },
+      { id:`t101`, b:`CLOUD`, ans:`cloudy`, af:`-y`, cat:`Adjective formation`, th:`Everyday life`, lvl:`B1`, src:`uploaded materials`, tr:false, q:`It was too ______ last night to see the meteor shower.`, ex:`cloud → cloudy.` },
+      // -ous
+      { id:`t102`, b:`FAME`, ans:`famous`, af:`-ous`, cat:`Adjective formation`, th:`Culture`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`Oxford is ______ for its historic colleges and libraries.`, ex:`Конечная e убирается перед -ous: fame → famous.` },
+      { id:`t103`, b:`FURY`, ans:`furious`, af:`-ous`, cat:`Adjective formation`, th:`Everyday life`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`The coach was ______ when three players arrived late for the final.`, ex:`y меняется на i: fury → furious.` },
+      // -ive
+      { id:`t104`, b:`CREATE`, ans:`creative`, af:`-ive`, cat:`Adjective formation`, th:`Work`, lvl:`B1`, src:`uploaded materials`, tr:true, q:`Our marketing agency is looking for ______ minds with fresh ideas.`, ex:`create → creative (e убирается перед -ive).` },
+      { id:`t105`, b:`PRODUCE`, ans:`productive`, af:`-ive`, cat:`Adjective formation`, th:`Work`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`This workshop has been remarkably ______ over the past quarter.`, ex:`Особая основа: produce → productive (как product).` },
+      // -ish
+      { id:`t106`, b:`RED`, ans:`reddish`, af:`-ish`, cat:`Adjective formation`, th:`Everyday life`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`He has short ______ hair and bright green eyes.`, ex:`Удвоение согласной: red → reddish (рыжеватый).` },
+      { id:`t107`, b:`THIRTY`, ans:`thirtyish`, af:`-ish`, cat:`Adjective formation`, th:`Everyday life`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`I don't know his exact age, maybe ______?`, ex:`-ish добавляется для приблизительности: thirtyish (около тридцати).` },
+      // -ise / -ize
+      { id:`t108`, b:`MODERN`, ans:`modernise`, alts:[`modernize`], af:`-ise/-ize`, cat:`Verb formation`, th:`Science`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`The city council plans to ______ the tram network next year.`, ex:`-ise/-ize образует глагол от прилагательного: modern → modernise.` },
+      { id:`t109`, b:`COMPUTER`, ans:`computerise`, alts:[`computerize`], af:`-ise/-ize`, cat:`Verb formation`, th:`Work`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`They decided to ______ the entire archive so records are searchable.`, ex:`computer → computerise (компьютеризировать).` },
+      // -ify
+      { id:`t110`, b:`BEAUTY`, ans:`beautify`, af:`-ify`, cat:`Verb formation`, th:`Culture`, lvl:`B2`, src:`uploaded materials`, tr:true, q:`Volunteers planted hundreds of tulips to ______ the central square.`, ex:`y переходит в i перед -ify: beauty → beautify.` },
+      { id:`t111`, b:`TERROR`, ans:`terrify`, af:`-ify`, cat:`Verb formation`, th:`Everyday life`, lvl:`B2`, src:`uploaded materials`, tr:false, q:`Sudden thunderclaps often ______ small dogs.`, ex:`terror → terrify (сильно пугать).` },
+      // -ly
+      { id:`t112`, b:`EXPECT`, ans:`unexpectedly`, af:`-ly`, cat:`Adverb formation`, th:`Everyday life`, lvl:`B2`, src:`generated practice`, tr:true, q:`Rain began to fall ______ right in the middle of the open-air concert.`, ex:`Двойное преобразование (частое в ЕГЭ): expect → unexpected → unexpectedly.` },
+      { id:`t113`, b:`CARE`, ans:`carefully`, af:`-ly`, cat:`Adverb formation`, th:`Science`, lvl:`B1`, src:`generated practice`, tr:true, q:`Read the lab instructions ______ before mixing the solutions.`, ex:`care → careful (1 l) + -ly = carefully (уже 2 l!).` }
+    ];
+
+    /* =========================================================================
+       3. AUTHENTIC EGE 25-29 CONNECTED PASSAGES (5 ITEMS PER PASSAGE)
+       ========================================================================= */
+    const EXAM_PASSAGES = [
+      {
+        id: `ex1`,
+        title: `ЕГЭ 25–29 · Вариант 1: Technology & Daily Life`,
+        theme: `Science`,
+        items: [
+          { num: 25, b:`INVENT`, ans:`invention`, af:`-tion/-ion`, cat:`Noun formation`, text:`The smartphone is arguably the most influential ______ of the twenty-first century.`, ex:`После прилагательного + арт. нужно существительное: invent → invention.` },
+          { num: 26, b:`CONNECT`, ans:`disconnected`, af:`dis-`, cat:`Negative prefixes`, text:`Yet many teenagers say they feel anxious when their phone is ______ from Wi-Fi.`, ex:`Контекст «отключён»: dis- + connect + -ed = disconnected.` },
+          { num: 27, b:`POSSIBLE`, ans:`impossible`, af:`im-`, cat:`Negative prefixes`, text:`Some students even claim it is almost ______ to concentrate on homework without checking notifications.`, ex:`Отрицательная приставка перед p: impossible.` },
+          { num: 28, b:`USE`, ans:`useful`, af:`-ful`, cat:`Adjective formation`, text:`Still, educational apps remain a ______ tool when used with clear goals.`, ex:`Позитивный контекст: use → useful (одна l!).` },
+          { num: 29, b:`CARE`, ans:`carefully`, af:`-ly`, cat:`Adverb formation`, text:`The key is to manage screen time ______ so technology serves us, not the opposite.`, ex:`Наречие к глаголу manage: care → careful → carefully.` }
+        ]
+      },
+      {
+        id: `ex2`,
+        title: `ЕГЭ 25–29 · Вариант 2: Festivals & Culture`,
+        theme: `Culture`,
+        items: [
+          { num: 25, b:`TRADITION`, ans:`traditional`, af:`-al`, cat:`Adjective formation`, text:`Shichi-Go-San is a colourful celebration where children wear ______ clothes.`, ex:`Определение к clothes: tradition → traditional.` },
+          { num: 26, b:`CULTURE`, ans:`cultural`, af:`-al`, cat:`Adjective formation`, text:`Odd numbers like three, five and seven carry deep ______ significance in Japan.`, ex:`culture → cultural (конечная e выпадает перед -al).` },
+          { num: 27, b:`PEACE`, ans:`peaceful`, af:`-ful`, cat:`Adjective formation`, text:`Families visit a ______ shrine early in the morning to wish children good health.`, ex:`peace → peaceful (с одной l).` },
+          { num: 28, b:`FORGET`, ans:`unforgettable`, af:`-able/-ible`, cat:`Mixed word formation`, text:`For young kids, receiving long lucky sweets makes it an ______ day.`, ex:`un- + forget + t + -able = unforgettable.` },
+          { num: 29, b:`HAPPY`, ans:`happiness`, af:`-ness`, cat:`Noun formation`, text:`Parents take photos to capture their children's genuine ______ and growth.`, ex:`y → i перед -ness: happy → happiness.` }
+        ]
+      },
+      {
+        id: `ex3`,
+        title: `ЕГЭ 25–29 · Вариант 3: Careers & Economy`,
+        theme: `Work`,
+        items: [
+          { num: 25, b:`MANAGE`, ans:`management`, af:`-ment`, cat:`Noun formation`, text:`The speaker argued that poor ______ had slowed down the company's growth.`, ex:`После прилагательного poor требуется существительное: management.` },
+          { num: 26, b:`ABLE`, ans:`inability`, af:`in-`, cat:`Negative prefixes`, text:`Investors worried about the board's ______ to respond to rapid market changes.`, ex:`Отрицательное существительное: able → ability → inability.` },
+          { num: 27, b:`DISCUSS`, ans:`discussions`, alts:[`discussion`], af:`-tion/-ion`, cat:`Noun formation`, text:`Later that week, directors held detailed ______ with independent advisors.`, ex:`discuss → discussion(s) — существительное после detailed.` },
+          { num: 28, b:`ECONOMICS`, ans:`economists`, af:`-ist/-ism`, cat:`Noun formation`, text:`Leading ______ suggested modernising local factories and cutting waste.`, ex:`Люди профессии во мн. ч.: economists.` },
+          { num: 29, b:`IMPROVE`, ans:`improvement`, af:`-ment`, cat:`Noun formation`, text:`By December, customers noticed a steady ______ in delivery speed.`, ex:`improve → improvement.` }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       4. MORPHEME LAB DATA
+       ========================================================================= */
+    const LAB_BASES = [
+      { base:`happy`, pos:`adj`, ru:`счастливый`, prefixes:[``, `un-`], suffixes:[``, `-ness`, `-ly`],
+        combos:{
+          'un-+happy+': { valid:true, word:`unhappy`, pos:`adj`, stress:`un'happy`, ru:`несчастный`, note:`Приставка un- меняет значение на противоположное.` },
+          '+happy+-ness': { valid:true, word:`happiness`, pos:`noun`, stress:`'happiness`, ru:`счастье`, note:`Чередование: конечная y после согласной переходит в i!` },
+          'un-+happy+-ness': { valid:true, word:`unhappiness`, pos:`noun`, stress:`un'happiness`, ru:`несчастье, огорчение`, note:`Комбинация un- + happy (y→i) + -ness.` },
+          '+happy+-ly': { valid:true, word:`happily`, pos:`adv`, stress:`'happily`, ru:`счастливо`, note:`y меняется на i перед -ly.` },
+          'un-+happy+-ly': { valid:true, word:`unhappily`, pos:`adv`, stress:`un'happily`, ru:`несчастливо`, note:`un- + happi + -ly.` }
+        }
+      },
+      { base:`care`, pos:`noun/verb`, ru:`забота / заботиться`, prefixes:[``, `un-`], suffixes:[``, `-ful`, `-less`, `-ly`],
+        combos:{
+          '+care+-ful': { valid:true, word:`careful`, pos:`adj`, stress:`'careful`, ru:`осторожный, внимательный`, note:`Внимание: в -ful всегда ОДНА буква l (не *carefull)!` },
+          '+care+-less': { valid:true, word:`careless`, pos:`adj`, stress:`'careless`, ru:`небрежный, беспечный`, note:`-less даёт противоположное значение «без внимания».` },
+          '+care+-ly': { valid:false, word:`*carely`, pos:`—`, stress:`—`, ru:`Недопустимо`, note:`От существительного care нельзя сразу образовать наречие -ly; сначала нужно прилагательное: careful → carefully.` },
+          'un-+care+': { valid:false, word:`*uncare`, pos:`—`, stress:`—`, ru:`Недопустимо`, note:`В английском нет *uncare; используйте careless или uncaring.` }
+        }
+      },
+      { base:`able`, pos:`adj`, ru:`способный`, prefixes:[``, `un-`, `in-`], suffixes:[``, `-ity`],
+        combos:{
+          'un-+able+': { valid:true, word:`unable`, pos:`adj`, stress:`un'able`, ru:`неспособный`, note:`Прилагательное able берёт приставку un-: unable to do.` },
+          'in-+able+': { valid:false, word:`*inable`, pos:`—`, stress:`—`, ru:`Недопустимо`, note:`Ловушка! Для прилагательного нужна un- (unable), а in- идёт только с существительным (inability).` },
+          '+able+-ity': { valid:true, word:`ability`, pos:`noun`, stress:`a'bility`, ru:`способность`, note:`Особое образование: able → ability.` },
+          'in-+able+-ity': { valid:true, word:`inability`, pos:`noun`, stress:`ina'bility`, ru:`неспособность`, note:`Существительное ability принимает in- (а не un-)!` },
+          'un-+able+-ity': { valid:false, word:`*unability`, pos:`—`, stress:`—`, ru:`Недопустимо`, note:`Правильная форма существительного — inability.` }
+        }
+      },
+      { base:`possible`, pos:`adj`, ru:`возможный`, prefixes:[``, `im-`, `in-`], suffixes:[``, `-ity`, `-ly`],
+        combos:{
+          'im-+possible+': { valid:true, word:`impossible`, pos:`adj`, stress:`im'possible`, ru:`невозможный`, note:`Перед p приставка in- превращается в im-.` },
+          'in-+possible+': { valid:false, word:`*inpossible`, pos:`—`, stress:`—`, ru:`Недопустимо`, note:`Перед p и m пишется только im-!` },
+          '+possible+-ity': { valid:true, word:`possibility`, pos:`noun`, stress:`possi'bility`, ru:`возможность`, note:`-ble меняется на -bil- перед -ity.` },
+          'im-+possible+-ity': { valid:true, word:`impossibility`, pos:`noun`, stress:`impossi'bility`, ru:`невозможность`, note:`im- + possibil + -ity.` },
+          '+possible+-ly': { valid:true, word:`possibly`, pos:`adv`, stress:`'possibly`, ru:`возможно`, note:`-le заменяется на -ly.` }
+        }
+      },
+      { base:`beauty`, pos:`noun`, ru:`красота`, prefixes:[``], suffixes:[``, `-ful`, `-less`, `-ify`],
+        combos:{
+          '+beauty+-ful': { valid:true, word:`beautiful`, pos:`adj`, stress:`'beautiful`, ru:`красивый`, note:`y → i перед -ful; пишется одна l.` },
+          '+beauty+-less': { valid:false, word:`*beautiless`, pos:`—`, stress:`—`, ru:`Неупотребимо`, note:`Учебник подчёркивает: не от всех слов на -ful есть пара на -less (как нет *wonderless и *beautiless).` },
+          '+beauty+-ify': { valid:true, word:`beautify`, pos:`verb`, stress:`'beautify`, ru:`украшать`, note:`y сохраняется? Нет! Вернее: beauty → beautify (y + ify сливаются в -ify).` }
+        }
+      },
+      { base:`legal`, pos:`adj`, ru:`законный`, prefixes:[``, `il-`, `un-`], suffixes:[``, `-ity`, `-ise`, `-ly`],
+        combos:{
+          'il-+legal+': { valid:true, word:`illegal`, pos:`adj`, stress:`il'legal`, ru:`незаконный`, note:`Перед l ставится il- (получается двойная l).` },
+          'un-+legal+': { valid:false, word:`*unlegal`, pos:`—`, stress:`—`, ru:`Недопустимо`, note:`С legal используется ассимилированная приставка il-.` },
+          '+legal+-ity': { valid:true, word:`legality`, pos:`noun`, stress:`le'gality`, ru:`законность`, note:`Ударение переходит на слог перед -ity.` },
+          '+legal+-ise': { valid:true, word:`legalise`, pos:`verb`, stress:`'legalise`, ru:`легализовать`, note:`Образование глагола через -ise (-ize в AmE).` },
+          'il-+legal+-ly': { valid:true, word:`illegally`, pos:`adv`, stress:`il'legally`, ru:`незаконно`, note:`il- + legal + -ly (две l в начале и две l перед y).` }
+        }
+      },
+      { base:`use`, pos:`noun/verb`, ru:`польза / использовать`, prefixes:[``, `re-`, `under-`, `mis-`], suffixes:[``, `-ful`, `-less`],
+        combos:{
+          '+use+-ful': { valid:true, word:`useful`, pos:`adj`, stress:`'useful`, ru:`полезный`, note:`Одна l в -ful.` },
+          '+use+-less': { valid:true, word:`useless`, pos:`adj`, stress:`'useless`, ru:`бесполезный`, note:`Прямой антоним к useful.` },
+          're-+use+': { valid:true, word:`reuse`, pos:`verb`, stress:`re'use`, ru:`использовать повторно`, note:`re- = снова.` },
+          'under-+use+': { valid:true, word:`underuse`, pos:`verb/noun`, stress:`under'use`, ru:`использовать недостаточно`, note:`under- = не в полной мере.` },
+          'mis-+use+': { valid:true, word:`misuse`, pos:`verb/noun`, stress:`mis'use`, ru:`злоупотреблять`, note:`mis- = неправильно использовать.` }
+        }
+      }
+    ];
+
+    /* =========================================================================
+       5. LEVELS, ACHIEVEMENTS, THEMES & SOUND
+       ========================================================================= */
+    const LEVELS = [
+      { name:`Rookie`, minXp:0 },
+      { name:`Explorer`, minXp:100 },
+      { name:`Word Builder`, minXp:250 },
+      { name:`Grammar Hacker`, minXp:480 },
+      { name:`Word Master`, minXp:800 },
+      { name:`EGE Pro`, minXp:1200 }
+    ];
+
+    const ACHIEVEMENTS = [
+      { id:`first10`, title:`First 10`, desc:`Выполнить первые 10 заданий` },
+      { id:`perfect`, title:`Perfect Round`, desc:`Пройти тренировку без единой ошибки` },
+      { id:`comeback`, title:`Comeback`, desc:`Исправить ошибку в разделе «Мои ошибки»` },
+      { id:`speed`, title:`Speed Master`, desc:`Набрать 6+ верных в Блице за 60 сек` },
+      { id:`collector`, title:`Word Collector`, desc:`Решить 40+ заданий с точностью от 70%` },
+      { id:`traphunter`, title:`Trap Hunter`, desc:`Пройти режим «Ловушки»` }
+    ];
+
+    const THEMES = [`Work`, `Science`, `Culture`, `Health`, `Society`, `Everyday life`];
+    const CATEGORIES = [
+      `Noun formation`,
+      `Adjective formation`,
+      `Adverb formation`,
+      `Verb formation`,
+      `Negative prefixes`,
+      `Common prefixes`,
+      `Mixed word formation`
+    ];
+
+    const DEFAULT_STATE = {
+      xp: 0,
+      totalAnswered: 0,
+      totalCorrect: 0,
+      streak: 0,
+      bestStreak: 0,
+      bestAccuracy: 0,
+      bestBlitz: 0,
+      soundEnabled: true,
+      dailyCompletedDate: ``,
+      mistakes: [], // { id, b, ans, userAns, cat, af, ex, rightStreak }
+      catStats: {}, // { [cat]: { answered, correct } }
+      achievements: [],
+      history: [] // { date, mode, score, total, xp }
+    };
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    let appState = cloneDefaultState();
+    let currentView = `home`;
+    let session = null;
+    let blitzTimer = null;
+    let audioCtx = null;
+
+    let labState = { baseIdx: 0, prefix: ``, suffix: `` };
+
+    /* =========================================================================
+       6. PERSISTENCE (NotebookLM + standalone browser storage)
+       ========================================================================= */
+    const WORD_LAB_STORAGE_KEY = `wordLabProgress_v1`;
+
+    function normalizeLoadedState(saved) {
+      if (!saved || typeof saved !== `object` || Array.isArray(saved)) return null;
+      const normalized = Object.assign(cloneDefaultState(), saved);
+      if (!Array.isArray(normalized.mistakes)) normalized.mistakes = [];
+      if (!Array.isArray(normalized.achievements)) normalized.achievements = [];
+      if (!Array.isArray(normalized.history)) normalized.history = [];
+      if (!normalized.catStats || typeof normalized.catStats !== `object` || Array.isArray(normalized.catStats)) {
+        normalized.catStats = {};
+      }
+      return normalized;
+    }
+
+    async function loadState() {
+      // Prefer NotebookLM's own state when running inside NotebookLM.
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          const normalized = normalizeLoadedState(saved);
+          if (normalized) {
+            appState = normalized;
+            return;
+          }
+        }
+      } catch (e) {
+        // If NotebookLM storage is unavailable, try the browser's local storage.
+      }
+
+      try {
+        const raw = window.localStorage.getItem(WORD_LAB_STORAGE_KEY);
+        if (raw) {
+          const normalized = normalizeLoadedState(JSON.parse(raw));
+          if (normalized) appState = normalized;
+        }
+      } catch (e) {
+        // Storage can be unavailable in private or restricted browser contexts.
+      }
+    }
+
+    async function saveState() {
+      // Save locally so the standalone version works without NotebookLM.
+      try {
+        window.localStorage.setItem(WORD_LAB_STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Keep the app usable if browser storage is blocked or full.
+      }
+
+      // Preserve compatibility with the original NotebookLM environment.
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Local storage remains the standalone fallback.
+      }
+    }
+
+    /* =========================================================================
+       7. SOUND ENGINE (Web Audio API, no external MP3s)
+       ========================================================================= */
+    function playTone(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === `ok`) {
+          osc.type = `sine`;
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.11);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (type === `err`) {
+          osc.type = `triangle`;
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.16);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now);
+          osc.stop(now + 0.21);
+        } else {
+          osc.type = `sine`;
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.1);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.33);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      updateSoundBtn();
+      saveState();
+      if (appState.soundEnabled) playTone(`ok`);
+    }
+
+    function updateSoundBtn() {
+      const btn = document.getElementById(`btn-sound`);
+      const lbl = document.getElementById(`sound-label`);
+      if (btn) btn.setAttribute(`aria-pressed`, String(appState.soundEnabled));
+      if (lbl) lbl.textContent = appState.soundEnabled ? `Звук вкл` : `Звук выкл`;
+    }
+
+    /* =========================================================================
+       8. HELPERS: LEVELS, DATE SEED, TOAST, ESCAPING
+       ========================================================================= */
+    function todayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, `0`);
+      const day = String(d.getDate()).padStart(2, `0`);
+      return `${y}-${m}-${day}`;
+    }
+
+    function getLevelInfo(xp) {
+      let idx = 0;
+      for (let i = 0; i < LEVELS.length; i++) {
+        if (xp >= LEVELS[i].minXp) idx = i;
+      }
+      const cur = LEVELS[idx];
+      const next = LEVELS[idx + 1] || null;
+      const pct = next ? Math.min(100, Math.round(((xp - cur.minXp) / (next.minXp - cur.minXp)) * 100)) : 100;
+      return { num: idx + 1, name: cur.name, nextName: next ? next.name : null, nextXp: next ? next.minXp : xp, pct };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById(`toast`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add(`visible`);
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove(`visible`), 2800);
+    }
+
+    function escHtml(s) {
+      return String(s).replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`).replace(/"/g, `&quot;`);
+    }
+
+    function checkAnswerMatch(userVal, item) {
+      const clean = userVal.trim().toLowerCase().replace(/\s+/g, ` `);
+      if (!clean) return false;
+      if (clean === item.ans.toLowerCase()) return true;
+      if (Array.isArray(item.alts)) {
+        return item.alts.some(a => clean === a.toLowerCase());
+      }
+      return false;
+    }
+
+    /* =========================================================================
+       9. NAVIGATION & HEADER / HOME RENDERING
+       ========================================================================= */
+    function switchView(viewId) {
+      if (blitzTimer && viewId !== `practice`) {
+        clearInterval(blitzTimer);
+        blitzTimer = null;
+      }
+      currentView = viewId;
+      document.querySelectorAll(`.view-section`).forEach(sec => {
+        sec.classList.toggle(`active`, sec.id === `view-${viewId}`);
+      });
+      document.querySelectorAll(`.nav-tab`).forEach(tab => {
+        tab.classList.toggle(`active`, tab.dataset.view === viewId);
+      });
+      if (viewId === `home`) renderDashboard();
+      if (viewId === `atlas`) renderAtlas();
+      if (viewId === `lab`) renderLab();
+      if (viewId === `mistakes`) renderMistakes();
+      if (viewId === `progress`) renderProgress();
+      if (viewId === `practice` && !session) startMode(`quick`);
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function renderHeader() {
+      const lvl = getLevelInfo(appState.xp);
+      const hdrLvl = document.getElementById(`hdr-level`);
+      const hdrXp = document.getElementById(`hdr-xp`);
+      const hdrStr = document.getElementById(`hdr-streak`);
+      const navBadge = document.getElementById(`nav-mistakes-count`);
+      if (hdrLvl) hdrLvl.textContent = `Ур. ${lvl.num} · ${lvl.name}`;
+      if (hdrXp) hdrXp.textContent = `${appState.xp} XP`;
+      if (hdrStr) hdrStr.textContent = `Серия: ${appState.streak}`;
+      if (navBadge) navBadge.textContent = String(appState.mistakes.length);
+      updateSoundBtn();
+    }
+
+    function renderDashboard() {
+      renderHeader();
+      const lvl = getLevelInfo(appState.xp);
+      const acc = appState.totalAnswered > 0 ? Math.round((appState.totalCorrect / appState.totalAnswered) * 100) : 0;
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt(`dash-level-name`, `Уровень ${lvl.num}: ${lvl.name}`);
+      setTxt(`dash-xp-next`, lvl.nextName ? `${appState.xp} / ${lvl.nextXp} XP до ${lvl.nextName}` : `${appState.xp} XP · Максимальный ранг`);
+      const bar = document.getElementById(`dash-xp-bar`);
+      if (bar) bar.style.width = `${lvl.pct}%`;
+
+      setTxt(`kpi-total`, String(appState.totalAnswered));
+      setTxt(`kpi-accuracy`, `${acc}%`);
+      setTxt(`kpi-best-acc`, `${appState.bestAccuracy}%`);
+      setTxt(`kpi-streak`, String(appState.streak));
+      setTxt(`kpi-best-streak`, String(appState.bestStreak));
+      setTxt(`kpi-xp`, String(appState.xp));
+      setTxt(`kpi-best-blitz`, `${appState.bestBlitz} слов`);
+
+      const today = todayStr();
+      const doneToday = appState.dailyCompletedDate === today;
+      const dStatus = document.getElementById(`daily-status`);
+      const dBtn = document.getElementById(`btn-daily`);
+      if (dStatus) {
+        dStatus.textContent = doneToday ? `Выполнено сегодня (${today})` : `Доступно · ${today}`;
+        dStatus.className = doneToday ? `tag good` : `tag`;
+      }
+      if (dBtn) {
+        dBtn.textContent = doneToday ? `Пройти ещё раз` : `Начать Daily Challenge`;
+      }
+
+      const thWrap = document.getElementById(`home-theme-chips`);
+      if (thWrap) {
+        thWrap.innerHTML = THEMES.map(th => {
+          const count = TASKS.filter(t => t.th === th).length;
+          return `<button type="button" class="chip" onclick="launchTheme('${th}')">${escHtml(th)} <span class="tag neutral">${count}</span></button>`;
+        }).join(``);
+      }
+    }
+
+    function launchTheme(themeName) {
+      const fltTheme = document.getElementById(`flt-theme`);
+      const fltCat = document.getElementById(`flt-cat`);
+      const fltAffix = document.getElementById(`flt-affix`);
+      const fltLvl = document.getElementById(`flt-level`);
+      if (fltTheme) fltTheme.value = themeName;
+      if (fltCat) fltCat.value = `all`;
+      if (fltAffix) fltAffix.value = `all`;
+      if (fltLvl) fltLvl.value = `all`;
+      startMode(`quick`, true);
+    }
+
+    /* =========================================================================
+       10. PRACTICE ENGINE (QUICK, EXAM 25-29, BLITZ, TRAPS, MISTAKES, DAILY)
+       ========================================================================= */
+    function initFilterSelects() {
+      const catSel = document.getElementById(`flt-cat`);
+      const thSel = document.getElementById(`flt-theme`);
+      const afSel = document.getElementById(`flt-affix`);
+      if (catSel) {
+        catSel.innerHTML = `<option value="all">Все категории</option>` +
+          CATEGORIES.map(c => `<option value="${escHtml(c)}">${escHtml(c)}</option>`).join(``);
+      }
+      if (thSel) {
+        thSel.innerHTML = `<option value="all">Все темы</option>` +
+          THEMES.map(t => `<option value="${escHtml(t)}">${escHtml(t)}</option>`).join(``);
+      }
+      if (afSel) {
+        afSel.innerHTML = `<option value="all">Все аффиксы Атласа</option>` +
+          AFFIX_ATLAS.map(a => `<option value="${escHtml(a.id)}">${escHtml(a.label)} — ${escHtml(a.group)}</option>`).join(``);
+      }
+    }
+
+    function shuffleArr(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getFilteredTasks() {
+      const cat = document.getElementById(`flt-cat`)?.value || `all`;
+      const th = document.getElementById(`flt-theme`)?.value || `all`;
+      const af = document.getElementById(`flt-affix`)?.value || `all`;
+      const lvl = document.getElementById(`flt-level`)?.value || `all`;
+      return TASKS.filter(t => {
+        if (cat !== `all` && t.cat !== cat) return false;
+        if (th !== `all` && t.th !== th) return false;
+        if (af !== `all` && t.af !== af) return false;
+        if (lvl !== `all`) {
+          if (lvl === `Trap` && !t.tr) return false;
+          if (lvl !== `Trap` && t.lvl !== lvl) return false;
+        }
+        return true;
+      });
+    }
+
+    function applyFiltersAndRestart() {
+      const mode = session ? session.mode : `quick`;
+      startMode(mode === `exam` || mode === `daily` ? `quick` : mode, true);
+    }
+
+    function trainAffix(affixId) {
+      const catSel = document.getElementById(`flt-cat`);
+      const thSel = document.getElementById(`flt-theme`);
+      const afSel = document.getElementById(`flt-affix`);
+      const lvlSel = document.getElementById(`flt-level`);
+      if (catSel) catSel.value = `all`;
+      if (thSel) thSel.value = `all`;
+      if (afSel) afSel.value = affixId;
+      if (lvlSel) lvlSel.value = `all`;
+      startMode(`quick`, false);
+    }
+
+    function startMode(mode, keepFilters) {
+      if (blitzTimer) { clearInterval(blitzTimer); blitzTimer = null; }
+      if (!keepFilters && mode !== `quick` && mode !== `traps`) {
+        const catSel = document.getElementById(`flt-cat`);
+        const thSel = document.getElementById(`flt-theme`);
+        const afSel = document.getElementById(`flt-affix`);
+        const lvlSel = document.getElementById(`flt-level`);
+        if (catSel) catSel.value = `all`;
+        if (thSel) thSel.value = `all`;
+        if (afSel) afSel.value = `all`;
+        if (lvlSel) lvlSel.value = `all`;
+      }
+
+      if (currentView !== `practice`) switchView(`practice`);
+
+      document.querySelectorAll(`[data-mode]`).forEach(b => {
+        b.classList.toggle(`active`, b.dataset.mode === mode);
+      });
+
+      if (mode === `exam`) {
+        const pIdx = Math.floor(Math.random() * EXAM_PASSAGES.length);
+        const passage = EXAM_PASSAGES[pIdx];
+        session = {
+          mode: `exam`,
+          passage,
+          submitted: false,
+          answers: passage.items.map(() => ``),
+          results: []
+        };
+        renderPractice();
+        return;
+      }
+
+      let pool = [];
+      if (mode === `daily`) {
+        const dStr = todayStr();
+        let seed = 0;
+        for (let i = 0; i < dStr.length; i++) seed = (seed * 31 + dStr.charCodeAt(i)) % 9973;
+        const picked = [];
+        const used = new Set();
+        for (let k = 0; k < 5; k++) {
+          let idx = (seed + k * 19) % TASKS.length;
+          while (used.has(idx)) idx = (idx + 1) % TASKS.length;
+          used.add(idx);
+          picked.push(TASKS[idx]);
+        }
+        pool = picked;
+      } else if (mode === `mistakes`) {
+        const mIds = new Set(appState.mistakes.map(m => m.id));
+        pool = shuffleArr(TASKS.filter(t => mIds.has(t.id)));
+      } else if (mode === `traps`) {
+        const filtered = getFilteredTasks().filter(t => t.tr);
+        pool = shuffleArr(filtered.length ? filtered : TASKS.filter(t => t.tr)).slice(0, 10);
+      } else {
+        const filtered = getFilteredTasks();
+        const limit = mode === `blitz` ? filtered.length : 10;
+        pool = shuffleArr(filtered).slice(0, limit);
+      }
+
+      session = {
+        mode,
+        items: pool,
+        idx: 0,
+        score: 0,
+        xpEarned: 0,
+        answered: false,
+        lastCorrect: null,
+        hintShown: false,
+        mistakesInRound: [],
+        timeLeft: mode === `blitz` ? 60 : 0,
+        finished: false
+      };
+
+      if (mode === `blitz` && pool.length > 0) {
+        blitzTimer = setInterval(() => {
+          if (!session || session.finished) { clearInterval(blitzTimer); return; }
+          session.timeLeft--;
+          const timerEl = document.getElementById(`blitz-timer-val`);
+          if (timerEl) timerEl.textContent = `${session.timeLeft} с`;
+          if (session.timeLeft <= 0) {
+            clearInterval(blitzTimer);
+            blitzTimer = null;
+            finishSession();
+          }
+        }, 1000);
+      }
+      renderPractice();
+    }
+
+    function renderPractice() {
+      const stage = document.getElementById(`practice-stage`);
+      if (!stage || !session) return;
+
+      if (session.mode === `exam`) {
+        renderExamPassage(stage);
+        return;
+      }
+
+      if (session.items.length === 0) {
+        stage.innerHTML = `
+          <div class="empty-state">
+            <h3 class="tile-title">${session.mode === `mistakes` ? `Список ошибок пуст` : `По выбранным фильтрам задания не найдены`}</h3>
+            <p class="lede">${session.mode === `mistakes` ? `У вас пока нет неразобранных ошибок — отличный результат! Запустите обычную тренировку.` : `Сбросьте один из фильтров или запустите быструю тренировку по всем темам.`}</p>
+            <button type="button" class="btn btn-primary" onclick="startMode('quick', false)">Запустить быструю тренировку</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (session.finished) {
+        renderSessionSummary(stage);
+        return;
+      }
+
+      const item = session.items[session.idx];
+      const modeNames = {
+        quick: `Быстрая тренировка`,
+        blitz: `Блиц 60 сек`,
+        traps: `Режим «Ловушки»`,
+        mistakes: `Мои ошибки`,
+        daily: `Daily Challenge`
+      };
+      const parts = item.q.split(`______`);
+      const slotClass = session.answered ? (session.lastCorrect ? `gap-slot correct` : `gap-slot wrong`) : `gap-slot`;
+      const slotText = session.answered ? escHtml(item.ans) : `______`;
+
+      stage.innerHTML = `
+        <div class="practice-stage">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <div class="chip-row">
+              <span class="tag">${modeNames[session.mode] || `Практика`}</span>
+              <span class="tag neutral">${escHtml(item.cat)}</span>
+              <span class="tag neutral">${escHtml(item.th)}</span>
+              <span class="tag mono">${escHtml(item.af)}</span>
+              ${item.tr ? `<span class="tag warn">Ловушка</span>` : ``}
+              <span class="tag neutral">${escHtml(item.src)}</span>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:0.875rem; font-weight:600;">
+              ${session.mode === `blitz` ? `<span id="blitz-timer-val" style="color:var(--secondary); margin-right:10px;">${session.timeLeft} с</span>` : ``}
+              <span>${session.idx + 1} / ${session.items.length}</span>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${Math.round(((session.idx + (session.answered ? 1 : 0)) / session.items.length) * 100)}%"></div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <span class="base-word-badge">BASE: ${escHtml(item.b)}</span>
+            <span style="font-size:0.8125rem; color:var(--on-surface-variant);">Уровень: ${escHtml(item.lvl)}</span>
+          </div>
+
+          <div class="sentence-box">
+            ${escHtml(parts[0] || ``)}<span class="${slotClass}">${slotText}</span>${escHtml(parts[1] || ``)}
+          </div>
+
+          ${!session.answered ? `
+            <form class="answer-row" onsubmit="event.preventDefault(); submitPracticeAnswer();">
+              <div class="field-group">
+                <label class="field-label" for="practice-input">Введите преобразованную форму слова (на английском)</label>
+                <input id="practice-input" type="text" class="input mono-input" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Например: ${escHtml(item.b.toLowerCase())}...">
+              </div>
+              <button type="submit" class="btn btn-primary">Проверить</button>
+              ${session.mode !== `blitz` ? `<button type="button" class="btn btn-secondary" onclick="toggleHint()">Подсказка</button>` : ``}
+            </form>
+            ${session.hintShown ? `
+              <div class="feedback-panel hint">
+                <strong>Подсказка:</strong>
+                <span>Категория: <strong>${escHtml(item.cat)}</strong> · Нужный аффикс: <strong class="morph-formula">${escHtml(item.af)}</strong>. Обратите внимание на часть речи в предложении и орфографию.</span>
+              </div>
+            ` : ``}
+          ` : `
+            <div class="feedback-panel ${session.lastCorrect ? `correct` : `wrong`}">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                <strong>${session.lastCorrect ? `Верно! +${session.lastXp} XP` : `Неверно — правильный ответ: ${escHtml(item.ans)}`}</strong>
+                <span class="morph-formula">${escHtml(item.b)} → ${escHtml(item.ans.toUpperCase())} (${escHtml(item.af)})</span>
+              </div>
+              <p style="margin:4px 0 0;">${escHtml(item.ex)}</p>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="btn-next-q" onclick="nextPracticeItem()">
+                ${session.idx + 1 < session.items.length ? `Следующее задание ›` : `Завершить и посмотреть итог`}
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+
+      if (!session.answered) {
+        const inp = document.getElementById(`practice-input`);
+        if (inp) inp.focus();
+      } else {
+        const nxt = document.getElementById(`btn-next-q`);
+        if (nxt) nxt.focus();
+      }
+    }
+
+    function toggleHint() {
+      if (!session || session.answered) return;
+      session.hintShown = !session.hintShown;
+      renderPractice();
+    }
+
+    function recordAnswerOutcome(item, isCorrect, userAns) {
+      appState.totalAnswered++;
+      if (!appState.catStats[item.cat]) appState.catStats[item.cat] = { answered: 0, correct: 0 };
+      appState.catStats[item.cat].answered++;
+
+      if (isCorrect) {
+        appState.totalCorrect++;
+        appState.catStats[item.cat].correct++;
+        appState.streak++;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+        const gained = item.tr ? 15 : 10;
+        appState.xp += gained;
+        if (session) {
+          session.score++;
+          session.xpEarned += gained;
+          session.lastXp = gained;
+        }
+        // Check mistakes mastery
+        const mIdx = appState.mistakes.findIndex(m => m.id === item.id);
+        if (mIdx !== -1) {
+          appState.mistakes[mIdx].rightStreak = (appState.mistakes[mIdx].rightStreak || 0) + 1;
+          if (appState.mistakes[mIdx].rightStreak >= 2) {
+            appState.mistakes.splice(mIdx, 1);
+            unlockAchievement(`comeback`);
+          }
+        }
+      } else {
+        appState.streak = 0;
+        if (session) {
+          session.lastXp = 0;
+          session.mistakesInRound.push({ item, userAns });
+        }
+        const existing = appState.mistakes.find(m => m.id === item.id);
+        if (existing) {
+          existing.userAns = userAns || `(пусто)`;
+          existing.rightStreak = 0;
+        } else {
+          appState.mistakes.unshift({
+            id: item.id,
+            b: item.b,
+            ans: item.ans,
+            userAns: userAns || `(пусто)`,
+            cat: item.cat,
+            af: item.af,
+            ex: item.ex,
+            rightStreak: 0
+          });
+        }
+      }
+
+      if (appState.totalAnswered >= 10) unlockAchievement(`first10`);
+      const totalAcc = Math.round((appState.totalCorrect / appState.totalAnswered) * 100);
+      if (appState.totalAnswered >= 40 && totalAcc >= 70) unlockAchievement(`collector`);
+    }
+
+    function submitPracticeAnswer() {
+      if (!session || session.answered) return;
+      const inp = document.getElementById(`practice-input`);
+      const userVal = inp ? inp.value : ``;
+      if (!userVal.trim()) {
+        showToast(`Введите слово перед проверкой`);
+        return;
+      }
+      const item = session.items[session.idx];
+      const isOk = checkAnswerMatch(userVal, item);
+      session.answered = true;
+      session.lastCorrect = isOk;
+
+      recordAnswerOutcome(item, isOk, userVal.trim());
+      playTone(isOk ? `ok` : `err`);
+      renderHeader();
+      saveState();
+
+      if (session.mode === `blitz`) {
+        session.idx++;
+        if (session.idx >= session.items.length) {
+          finishSession();
+        } else {
+          session.answered = false;
+          renderPractice();
+        }
+        return;
+      }
+      renderPractice();
+    }
+
+    function nextPracticeItem() {
+      if (!session) return;
+      session.idx++;
+      session.answered = false;
+      session.lastCorrect = null;
+      session.hintShown = false;
+      if (session.idx >= session.items.length) {
+        finishSession();
+      } else {
+        renderPractice();
+      }
+    }
+
+    function finishSession() {
+      if (!session || session.finished) return;
+      session.finished = true;
+      if (blitzTimer) { clearInterval(blitzTimer); blitzTimer = null; }
+
+      const total = session.mode === `blitz` ? Math.max(session.idx, 1) : session.items.length;
+      const acc = total > 0 ? Math.round((session.score / total) * 100) : 0;
+
+      if (acc > appState.bestAccuracy && total >= 5) appState.bestAccuracy = acc;
+      if (session.mode === `blitz` && session.score > appState.bestBlitz) appState.bestBlitz = session.score;
+
+      if (session.mode !== `blitz` && session.score === total && total >= 5) unlockAchievement(`perfect`);
+      if (session.mode === `blitz` && session.score >= 6) unlockAchievement(`speed`);
+      if (session.mode === `traps` && total >= 5) unlockAchievement(`traphunter`);
+
+      if (session.mode === `daily` && appState.dailyCompletedDate !== todayStr()) {
+        appState.dailyCompletedDate = todayStr();
+        appState.xp += 40;
+        session.xpEarned += 40;
+        showToast(`Daily Challenge выполнен! +40 бонусных XP`);
+      }
+
+      appState.history.unshift({
+        date: todayStr(),
+        mode: session.mode,
+        score: session.score,
+        total,
+        xp: session.xpEarned
+      });
+      if (appState.history.length > 20) appState.history.length = 20;
+
+      playTone(`win`);
+      renderHeader();
+      saveState();
+      renderPractice();
+    }
+
+    function renderSessionSummary(stage) {
+      const total = session.mode === `blitz` ? session.idx : session.items.length;
+      const acc = total > 0 ? Math.round((session.score / total) * 100) : 0;
+      const headline = acc >= 80 ? `Отличная работа!` : (acc >= 50 ? `Хороший темп — продолжайте практику` : `Сложный раунд — разберём ошибки`);
+      const weakNote = session.mistakesInRound.length
+        ? `Повторите аффиксы: ${[...new Set(session.mistakesInRound.map(m => m.item.af))].join(`, `)}.`
+        : `Все задания выполнены без ошибок.`;
+
+      stage.innerHTML = `
+        <div class="practice-stage">
+          <div>
+            <span class="eyebrow">Итоги сессии</span>
+            <h2 class="section-title">${headline}</h2>
+            <p class="lede">${weakNote}</p>
+          </div>
+          <div class="kpi-grid">
+            <div class="tile tile-inner kpi-card">
+              <div class="kpi-label">Верных ответов</div>
+              <div class="kpi-value">${session.score} / ${total}</div>
+            </div>
+            <div class="tile tile-inner kpi-card">
+              <div class="kpi-label">Точность</div>
+              <div class="kpi-value">${acc}%</div>
+            </div>
+            <div class="tile tile-inner kpi-card">
+              <div class="kpi-label">Заработано XP</div>
+              <div class="kpi-value">+${session.xpEarned}</div>
+            </div>
+          </div>
+          ${session.mistakesInRound.length ? `
+            <div class="tile-inner">
+              <h3 class="tile-title">Ошибки этого раунда</h3>
+              ${session.mistakesInRound.map(m => `
+                <div style="padding:8px 0; border-bottom:1px solid var(--outline-variant);">
+                  <strong class="morph-formula">${escHtml(m.item.b)} → ${escHtml(m.item.ans)}</strong>
+                  <span class="tag neutral" style="margin-left:6px;">ваш ответ: ${escHtml(m.userAns)}</span>
+                  <div style="font-size:0.875rem; color:var(--on-surface-variant); margin-top:4px;">${escHtml(m.item.ex)}</div>
+                </div>
+              `).join(``)}
+            </div>
+          ` : ``}
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="startMode('${session.mode}', true)">TRY AGAIN</button>
+            ${appState.mistakes.length ? `<button type="button" class="btn btn-secondary" onclick="startMode('mistakes', false)">REVIEW MISTAKES</button>` : ``}
+            <button type="button" class="btn btn-secondary" onclick="startMode('quick', false)">CONTINUE TRAINING</button>
+            <button type="button" class="btn btn-ghost" onclick="switchView('home')">BACK TO DASHBOARD ›</button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* EXAM 25-29 MODE */
+    function renderExamPassage(stage) {
+      const p = session.passage;
+      const score = session.submitted ? session.results.filter(Boolean).length : 0;
+
+      stage.innerHTML = `
+        <div class="exam-passage">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <span class="eyebrow">Экзаменационный формат · Задания 25–29</span>
+              <h2 class="section-title">${escHtml(p.title)}</h2>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="startMode('exam', false)">Другой вариант 25–29</button>
+          </div>
+
+          ${p.items.map((it, i) => {
+            const parts = it.text.split(`______`);
+            const ok = session.submitted ? session.results[i] : null;
+            return `
+              <div class="exam-item">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+                  <span class="base-word-badge">№${it.num} · ${escHtml(it.b)}</span>
+                  <span class="tag neutral">${escHtml(it.cat)}</span>
+                </div>
+                <p style="margin:4px 0;">
+                  ${escHtml(parts[0])}<span class="gap-slot ${ok === true ? `correct` : (ok === false ? `wrong` : ``)}">${session.submitted ? escHtml(it.ans) : `(${it.num})`}</span>${escHtml(parts[1] || ``)}
+                </p>
+                ${!session.submitted ? `
+                  <div class="field-group">
+                    <label class="field-label" for="exam-inp-${i}">Ответ для задания ${it.num}</label>
+                    <input id="exam-inp-${i}" type="text" class="input mono-input" value="${escHtml(session.answers[i] || ``)}" oninput="session.answers[${i}]=this.value" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Введите слово...">
+                  </div>
+                ` : `
+                  <div class="feedback-panel ${ok ? `correct` : `wrong`}">
+                    <strong>${ok ? `Верно (+15 XP)` : `Ваш ответ: ${escHtml(session.answers[i] || `(пусто)`)} → Верно: ${escHtml(it.ans)}`}</strong>
+                    <span>${escHtml(it.ex)}</span>
+                  </div>
+                `}
+              </div>
+            `;
+          }).join(``)}
+
+          <div class="hero-actions">
+            ${!session.submitted ? `
+              <button type="button" class="btn btn-primary" onclick="submitExamPassage()">Проверить все 5 заданий</button>
+            ` : `
+              <span class="tag ${score >= 4 ? `good` : `warn`}">Результат варианта: ${score} / 5</span>
+              <button type="button" class="btn btn-primary" onclick="startMode('exam', false)">Следующий вариант 25–29</button>
+              <button type="button" class="btn btn-ghost" onclick="switchView('home')">BACK TO DASHBOARD ›</button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function submitExamPassage() {
+      if (!session || session.mode !== `exam` || session.submitted) return;
+      const p = session.passage;
+      session.results = p.items.map((it, i) => {
+        const val = (session.answers[i] || ``).trim();
+        const ok = checkAnswerMatch(val, it);
+        recordAnswerOutcome({ id:`${p.id}_${it.num}`, b:it.b, ans:it.ans, cat:it.cat, af:it.af, ex:it.ex, tr:true }, ok, val);
+        return ok;
+      });
+      session.submitted = true;
+      const score = session.results.filter(Boolean).length;
+      if (score === 5) unlockAchievement(`perfect`);
+      appState.history.unshift({ date: todayStr(), mode: `exam`, score, total: 5, xp: score * 15 });
+      playTone(score >= 3 ? `win` : `err`);
+      renderHeader();
+      saveState();
+      renderPractice();
+    }
+
+    function unlockAchievement(id) {
+      if (!appState.achievements.includes(id)) {
+        appState.achievements.push(id);
+        const found = ACHIEVEMENTS.find(a => a.id === id);
+        if (found) showToast(`Достижение открыто: ${found.title}!`);
+      }
+    }
+
+    /* =========================================================================
+       11. AFFIX ATLAS
+       ========================================================================= */
+    function renderAtlas() {
+      const q = (document.getElementById(`atlas-search`)?.value || ``).trim().toLowerCase();
+      const grp = document.getElementById(`atlas-group`)?.value || `all`;
+      const grid = document.getElementById(`atlas-grid`);
+      if (!grid) return;
+
+      const filtered = AFFIX_ATLAS.filter(a => {
+        if (grp !== `all` && a.group !== grp) return false;
+        if (q) {
+          const hay = `${a.label} ${a.meaning} ${a.examples} ${a.trap}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="tile empty-state" style="grid-column:1/-1;"><h3 class="tile-title">Ничего не найдено</h3><p class="lede">Попробуйте изменить запрос или выбрать «Все группы».</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => {
+        const taskCount = TASKS.filter(t => t.af === a.id).length;
+        return `
+          <div class="tile" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                <span class="morph-formula" style="font-size:1.15rem; color:var(--primary);">${escHtml(a.label)}</span>
+                <span class="tag neutral">${escHtml(a.pos)}</span>
+              </div>
+              <p style="margin:0 0 8px; font-weight:500;">${escHtml(a.meaning)}</p>
+              <div style="font-size:0.8125rem; color:var(--on-surface-variant); margin-bottom:6px;">
+                <strong>Примеры:</strong> <span style="font-family:var(--font-mono); color:var(--on-surface);">${escHtml(a.examples)}</span>
+              </div>
+              <div style="font-size:0.8125rem; color:var(--on-surface-variant); margin-bottom:6px;">
+                <strong>Ударение:</strong> ${escHtml(a.stress)}
+              </div>
+              <div class="tile-inner" style="font-size:0.8125rem; padding:10px 12px;">
+                <strong style="color:var(--secondary);">Ловушка:</strong> ${escHtml(a.trap)}
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" style="width:100%;" onclick="trainAffix('${escHtml(a.id)}')">Тренировать ${escHtml(a.label)} (${taskCount})</button>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    /* =========================================================================
+       12. MORPHEME LAB
+       ========================================================================= */
+    function initLabSelect() {
+      const sel = document.getElementById(`lab-base-select`);
+      if (!sel) return;
+      sel.innerHTML = LAB_BASES.map((b, i) => `<option value="${i}">${escHtml(b.base.toUpperCase())} (${escHtml(b.pos)} — ${escHtml(b.ru)})</option>`).join(``);
+    }
+
+    function onLabBaseChange() {
+      const sel = document.getElementById(`lab-base-select`);
+      labState.baseIdx = sel ? Number(sel.value) : 0;
+      labState.prefix = ``;
+      labState.suffix = ``;
+      renderLab();
+    }
+
+    function setLabPrefix(p) { labState.prefix = p; renderLab(); }
+    function setLabSuffix(s) { labState.suffix = s; renderLab(); }
+
+    function renderLab() {
+      const item = LAB_BASES[labState.baseIdx] || LAB_BASES[0];
+      const pWrap = document.getElementById(`lab-prefix-chips`);
+      const sWrap = document.getElementById(`lab-suffix-chips`);
+      const out = document.getElementById(`lab-output`);
+      if (!pWrap || !sWrap || !out) return;
+
+      pWrap.innerHTML = item.prefixes.map(p => `
+        <button type="button" class="chip ${labState.prefix === p ? `active` : ``}" onclick="setLabPrefix('${escHtml(p)}')">${p ? escHtml(p) : `Без приставки`}</button>
+      `).join(``);
+
+      sWrap.innerHTML = item.suffixes.map(s => `
+        <button type="button" class="chip ${labState.suffix === s ? `active` : ``}" onclick="setLabSuffix('${escHtml(s)}')">${s ? escHtml(s) : `Без суффикса`}</button>
+      `).join(``);
+
+      const key = `${labState.prefix}+${item.base}+${labState.suffix}`;
+      const combo = item.combos[key];
+      const pClean = labState.prefix.replace(`-`, ``);
+      const sClean = labState.suffix.replace(`-`, ``);
+
+      if (!labState.prefix && !labState.suffix) {
+        out.innerHTML = `
+          <span class="eyebrow">Исходная форма</span>
+          <div class="word-preview"><span class="part-root">${escHtml(item.base)}</span></div>
+          <p style="margin:var(--space-md) 0 0;"><strong>Часть речи:</strong> ${escHtml(item.pos)} · <strong>Перевод:</strong> ${escHtml(item.ru)}</p>
+          <p class="lede" style="margin-top:var(--space-xs);">Выберите приставку или суффикс слева, чтобы проверить допустимость словообразования.</p>
+        `;
+        return;
+      }
+
+      if (combo) {
+        out.innerHTML = `
+          <span class="eyebrow">${combo.valid ? `Существующее слово` : `Запрещённая / ошибочная форма`}</span>
+          <div class="word-preview">
+            ${combo.valid ? `<span style="color:${combo.valid ? `var(--positive)` : `var(--error)`};">${escHtml(combo.word)}</span>` : `<span style="color:var(--error);">${escHtml(combo.word)}</span>`}
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin:var(--space-md) 0 var(--space-sm);">
+            <span class="tag ${combo.valid ? `good` : `warn`}">${combo.valid ? `Валидно для ЕГЭ` : `Ошибка`}</span>
+            <span class="tag neutral">Часть речи: ${escHtml(combo.pos)}</span>
+            <span class="tag mono">Ударение: ${escHtml(combo.stress)}</span>
+          </div>
+          <p style="margin:0 0 6px;"><strong>Значение:</strong> ${escHtml(combo.ru)}</p>
+          <p style="margin:0; color:var(--on-surface-variant);">${escHtml(combo.note)}</p>
+        `;
+      } else {
+        out.innerHTML = `
+          <span class="eyebrow">Экспериментальная сборка</span>
+          <div class="word-preview">
+            <span class="part-prefix">${escHtml(pClean)}</span><span class="part-root">${escHtml(item.base)}</span><span class="part-suffix">${escHtml(sClean)}</span>
+          </div>
+          <div class="feedback-panel hint" style="margin-top:var(--space-md);">
+            <strong>Редкое или недопустимое сочетание</strong>
+            <span>Для базового слова <strong>${escHtml(item.base.toUpperCase())}</strong> комбинация <code>${escHtml(labState.prefix || `∅`)} + ${escHtml(item.base)} + ${escHtml(labState.suffix || `∅`)}</code> в стандартном экзаменационном словаре не используется. Попробуйте другую морфему.</span>
+          </div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       13. MISTAKES & PROGRESS / ANALYTICS
+       ========================================================================= */
+    function renderMistakes() {
+      const wrap = document.getElementById(`mistakes-list-wrap`);
+      const btn = document.getElementById(`btn-train-mistakes`);
+      if (!wrap) return;
+      if (btn) btn.disabled = appState.mistakes.length === 0;
+
+      if (!appState.mistakes.length) {
+        wrap.innerHTML = `
+          <div class="empty-state">
+            <h3 class="tile-title">Ошибок пока нет</h3>
+            <p class="lede">Когда вы допустите ошибку в тренажёре или экзаменационном режиме, слово сразу появится здесь с разбором для прицельного повторения.</p>
+            <button type="button" class="btn btn-primary" onclick="startMode('traps', false)">Проверить себя в режиме «Ловушки»</button>
+          </div>
+        `;
+        return;
+      }
+
+      wrap.innerHTML = `
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Слово</th>
+                <th>Верно</th>
+                <th>Ваш ответ</th>
+                <th>Аффикс</th>
+                <th>Разбор и прогресс</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${appState.mistakes.map(m => `
+                <tr>
+                  <td><strong>${escHtml(m.b)}</strong></td>
+                  <td><strong style="color:var(--positive); font-family:var(--font-mono);">${escHtml(m.ans)}</strong></td>
+                  <td><span style="color:var(--error); font-family:var(--font-mono);">${escHtml(m.userAns)}</span></td>
+                  <td><span class="tag mono">${escHtml(m.af)}</span></td>
+                  <td>
+                    <div>${escHtml(m.ex)}</div>
+                    <div style="font-size:0.75rem; color:var(--on-surface-variant); margin-top:4px;">До закрытия: ${m.rightStreak || 0} / 2 верных подряд</div>
+                  </td>
+                </tr>
+              `).join(``)}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderProgress() {
+      const catWrap = document.getElementById(`prog-categories`);
+      const weakEl = document.getElementById(`prog-weak-summary`);
+      const achWrap = document.getElementById(`achievements-grid`);
+      const histWrap = document.getElementById(`history-table-wrap`);
+
+      if (catWrap) {
+        const entries = Object.entries(appState.catStats);
+        if (!entries.length) {
+          if (weakEl) weakEl.textContent = `Решите первые задания в тренажёре, чтобы система определила ваши сильные и слабые категории.`;
+          catWrap.innerHTML = `<p class="lede">Данных пока нет.</p>`;
+        } else {
+          let weakest = null;
+          let minPct = 101;
+          catWrap.innerHTML = entries.map(([cat, st]) => {
+            const pct = st.answered > 0 ? Math.round((st.correct / st.answered) * 100) : 0;
+            if (pct < minPct) { minPct = pct; weakest = cat; }
+            return `
+              <div style="margin-bottom:12px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.875rem; margin-bottom:4px;">
+                  <span>${escHtml(cat)}</span>
+                  <strong style="font-variant-numeric:tabular-nums;">${pct}% (${st.correct}/${st.answered})</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill ${pct >= 75 ? `positive` : ``}" style="width:${pct}%"></div></div>
+              </div>
+            `;
+          }).join(``);
+          if (weakEl && weakest) {
+            weakEl.textContent = minPct < 80
+              ? `Рекомендация: обратите внимание на категорию «${weakest}» (точность ${minPct}%).`
+              : `Отличный баланс: по всем изученным категориям точность выше 80%.`;
+          }
+        }
+      }
+
+      if (achWrap) {
+        achWrap.innerHTML = ACHIEVEMENTS.map(a => {
+          const got = appState.achievements.includes(a.id);
+          return `
+            <div class="tile-inner" style="opacity:${got ? 1 : 0.6};">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+                <strong>${escHtml(a.title)}</strong>
+                <span class="tag ${got ? `good` : `neutral`}">${got ? `Открыто` : `Закрыто`}</span>
+              </div>
+              <div style="font-size:0.8125rem; color:var(--on-surface-variant);">${escHtml(a.desc)}</div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      if (histWrap) {
+        if (!appState.history.length) {
+          histWrap.innerHTML = `<p class="lede" style="margin-top:8px;">Завершённых тренировок пока нет.</p>`;
+        } else {
+          histWrap.innerHTML = `
+            <table class="clean-table">
+              <thead><tr><th>Дата</th><th>Режим</th><th>Результат</th><th>XP</th></tr></thead>
+              <tbody>
+                ${appState.history.map(h => `
+                  <tr>
+                    <td>${escHtml(h.date)}</td>
+                    <td>${escHtml(h.mode)}</td>
+                    <td>${h.score} / ${h.total}</td>
+                    <td>+${h.xp}</td>
+                  </tr>
+                `).join(``)}
+              </tbody>
+            </table>
+          `;
+        }
+      }
+    }
+
+    function exportProgressCsv() {
+      const rows = [[`Category`, `Answered`, `Correct`, `AccuracyPct`]];
+      Object.entries(appState.catStats).forEach(([cat, st]) => {
+        const answered = Number(st && st.answered) || 0;
+        const correct = Number(st && st.correct) || 0;
+        const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+        rows.push([cat, answered, correct, pct]);
+      });
+
+      // Escape commas, quotes and line breaks according to the CSV format.
+      const escapeCsvCell = value => {
+        const text = String(value ?? ``);
+        return /[",\r\n]/.test(text) ? `"` + text.replace(/"/g, `""`) + `"` : text;
+      };
+      const csv = `\uFEFF` + rows.map(row => row.map(escapeCsvCell).join(`,`)).join(`\r\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        try {
+          window.notebookAppApi.triggerFileDownload({
+            content: csv,
+            contentType: `text/csv`,
+            encoding: `UTF-8`,
+            filename: `word_lab_progress.csv`
+          });
+          showToast(`Файл word_lab_progress.csv сохранён`);
+          return;
+        } catch (e) {
+          // Fall through to the regular browser download.
+        }
+      }
+
+      try {
+        const blob = new Blob([csv], { type: `text/csv;charset=utf-8;` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `word_lab_progress.csv`;
+        link.style.display = `none`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Файл word_lab_progress.csv скачивается`);
+      } catch (e) {
+        showToast(`Не удалось скачать файл в этом браузере`);
+      }
+    }
+
+    function handleResetClick(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Нажмите ещё раз для подтверждения`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Сбросить прогресс`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Сбросить прогресс`;
+      appState = cloneDefaultState();
+      session = null;
+      saveState();
+      renderDashboard();
+      renderProgress();
+      showToast(`Прогресс очищен`);
+    }
+
+    /* =========================================================================
+       14. INIT
+       ========================================================================= */
+    async function initApp() {
+      initFilterSelects();
+      initLabSelect();
+      await loadState();
+      renderDashboard();
+      renderAtlas();
+      renderLab();
+      renderMistakes();
+      renderProgress();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
